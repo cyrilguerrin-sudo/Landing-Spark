@@ -1,148 +1,154 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-title-fr="Spark · Moins d'écran, plus de vie" data-title-en="Spark · Less screen, more life">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spark · Temps d'écran & focus</title>
-<meta name="description" content="Spark bloque tes apps distrayantes et t'aide à atteindre tes objectifs, en solo ou entre amis.">
-<meta name="theme-color" content="#0D0D0D">
-<meta property="og:title" content="Spark · Temps d'écran & focus">
-<meta property="og:description" content="Bloque tes apps, allume ton focus, atteins tes objectifs. En solo ou entre amis.">
-<meta property="og:image" content="assets/screen-1.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spark · Moins d'écran, plus de vie</title>
+<meta name="description" content="Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi. Sur iPhone et Android.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Spark · Moins d'écran, plus de vie">
+<meta property="og:description" content="Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.">
+<meta property="og:image" content="https://mysparkfocus.vercel.app/assets/og.jpg">
 <meta name="apple-itunes-app" content="app-id=6762640608">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root {
-    --black: #0D0D0D;
-    --text: #FFFFFF;
-    --text-soft: rgba(255, 255, 255, 0.72);
-    --text-faint: rgba(255, 255, 255, 0.45);
-    --stroke: rgba(255, 255, 255, 0.12);
-    --yellow: #FFECAC;
-    --flame: linear-gradient(90deg, #FFECAC 0%, #EB4A00 55%, #920000 100%);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--black);
-    color: var(--text);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
-  }
-  /* Lueur de Spark derrière le titre. */
-  body::before {
-    content: "";
-    position: absolute;
-    top: -20vh; left: 50%;
-    width: 120vw; height: 80vh;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(235, 74, 0, 0.32) 0%, rgba(146, 0, 0, 0.2) 40%, transparent 70%);
-    filter: blur(40px);
+  body { display: flex; flex-direction: column; }
+  .top { width: 100%; }
+
+  /* Aura orange qui monte du bas, comme sur Home. */
+  .aura {
+    position: fixed; left: 50%; bottom: -35vh; z-index: 0;
+    width: max(900px, 140vw); height: 90vh; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 70%, rgba(235, 74, 0, 0.55) 0%, rgba(146, 0, 0, 0.32) 35%, transparent 68%);
+    filter: blur(30px);
     pointer-events: none;
   }
-  .wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
-  .brand svg { width: 28px; height: 42px; filter: drop-shadow(0 0 10px rgba(235, 74, 0, 0.6)); }
-  .brand span { font-weight: 800; font-size: 24px; letter-spacing: -0.04em; display: inline-block; transform: skewX(-10deg); }
-  header a.small { color: var(--text-soft); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 0; }
 
-  .hero { text-align: center; padding: 56px 0 40px; }
-  h1 {
-    margin: 0 auto 20px; max-width: 900px;
-    font-size: clamp(44px, 9vw, 96px); line-height: 0.98; font-weight: 800; letter-spacing: -0.05em;
-    transform: skewX(-10deg);
+  .hero {
+    position: relative; z-index: 2;
+    flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: clamp(16px, 6vh, 64px) 16px 0;
   }
-  h1 em { font-style: normal; background: var(--flame); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
-  .lead { margin: 0 auto 36px; max-width: 560px; color: var(--text-soft); font-size: clamp(17px, 2.4vw, 21px); line-height: 1.5; font-weight: 500; }
-  /* Badge « Télécharger dans l'App Store » (mise en page du badge officiel). */
+  h1 {
+    margin: 0; max-width: 820px; text-wrap: balance;
+    font-weight: 800; font-size: clamp(42px, 8.5vw, 76px); line-height: 1; letter-spacing: -0.045em;
+  }
+  .lead {
+    margin: 16px auto 28px; max-width: 520px;
+    color: var(--text-soft); font-size: clamp(17px, 2.3vw, 20px); line-height: 1.5;
+  }
+
+  /* Badges des stores (mise en page des badges officiels). */
+  .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .store {
     display: inline-flex; align-items: center; gap: 10px;
-    height: 60px; padding: 0 22px 0 18px;
+    height: 58px; padding: 0 20px 0 16px; min-width: 196px;
     background: #000; color: #fff; text-decoration: none;
-    border: 1px solid #A6A6A6; border-radius: 13px;
-    box-shadow: 0 0 40px rgba(235, 74, 0, 0.25);
-    transition: transform 0.25s ease;
+    border: 1px solid #A6A6A6; border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .store:hover { transform: scale(1.04); }
-  .store svg { width: 28px; height: 34px; flex: none; }
-  .store span { display: flex; flex-direction: column; text-align: left; font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-  .store small { font-size: 12px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
+  .store:hover { transform: scale(1.04); box-shadow: 0 0 36px rgba(235, 74, 0, 0.35); }
+  .store svg { width: 28px; height: 30px; flex: none; }
+  .store span { display: flex; flex-direction: column; text-align: left; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .store small { font-size: 11px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
+  .store.soon { opacity: 0.55; pointer-events: none; }
+  @media (max-width: 480px) {
+    .stores { gap: 10px; flex-wrap: nowrap; }
+    .store { min-width: 0; height: 50px; padding: 0 14px 0 12px; gap: 8px; }
+    .store svg { width: 22px; height: 24px; }
+    .store span { font-size: 17px; }
+    .store small { font-size: 9.5px; }
+  }
+  .store.soon small::after { content: attr(data-soon); }
 
-  /* Les 3 fiches : côte à côte, défilement horizontal sur téléphone. */
-  .screens {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-    padding: 40px 0 72px;
+  /* La flamme sort la tête du bas de l'écran. */
+  .mascot {
+    position: relative; z-index: 1;
+    display: block; margin: 24px auto 0;
+    width: min(400px, 76vw, 38svh); height: auto; aspect-ratio: 1;
+    /* fondu des bords du carré de l'icône dans le noir */
+    -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 62%, transparent 100%);
+    margin-bottom: -2px;
+    animation: float 5s ease-in-out infinite;
+    transform-origin: 50% 100%;
   }
-  .screens img {
-    width: 100%; height: auto; display: block;
-    border-radius: 28px; border: 1px solid var(--stroke);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(235, 74, 0, 0.12);
-  }
-  @media (max-width: 760px) {
-    .screens {
-      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
-      overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px;
-      margin: 0 -16px; padding: 24px 16px 56px; scrollbar-width: none;
-    }
-    .screens::-webkit-scrollbar { display: none; }
-    .screens img { scroll-snap-align: center; border-radius: 22px; }
-  }
+  @keyframes float { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-4px); } }
 
-  footer {
-    border-top: 1px solid var(--stroke); padding: 28px 0 40px;
-    display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between;
-    color: var(--text-faint); font-size: 14px;
+  .links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px;
+    margin-top: 18px; color: var(--text-faint); font-size: 14px;
   }
-  footer nav { display: flex; gap: 24px; }
-  footer a { color: var(--text-soft); text-decoration: none; }
-  footer a:hover, header a.small:hover { color: var(--yellow); }
+  .links a, .links span { padding: 12px 0; line-height: 20px; }
+  .links a { color: var(--text-soft); text-decoration: none; }
+  .links a:hover { color: var(--cream); }
+  .bottom { position: relative; margin-top: auto; padding-top: 8px; }
 </style>
+<!-- Vercel Web Analytics : visites du site, sans cookie. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./" aria-label="Spark">
-      <svg viewBox="204.581 0 63.5621 94.6813" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M250.505 69.3923C250.567 79.072 247.837 83.6069 239.776 90.6655C245.909 89.6556 249.807 88.2093 255.335 82.867C258.153 79.7297 259.647 77.6731 262.033 73.0466C264.412 67.2489 264.282 62.1573 261.889 54.1226C260.661 50.669 259.894 48.9371 257.961 45.9005C256.766 43.9374 255.142 41.52 252.658 37.9394C249.124 32.8885 247.571 30.1111 245.352 25.5409C242.55 18.8787 241.867 13.426 243.439 4.65924L243.378 4.72989C236.875 12.1863 233.211 16.3886 233.888 29.8477C234.419 35.1454 234.933 38.2034 239.776 45.2479C247.147 54.9674 249.858 60.287 250.505 69.3923Z" fill="url(#g1)"/>
-        <path d="M220.295 34.0514C222.278 26.3467 224.081 23.7375 227.754 20.2173C223.831 33.5744 225.682 39.0136 230.109 48.1465C232.955 54.0195 235.955 57 237.6 60.8624C239.245 64.7248 240.583 68.8288 238.614 75.2927C237.111 78.3997 235.913 79.7764 233.118 81.5572C227.986 83.8823 225.187 83.726 220.295 81.5572C214.919 78.7003 212.785 77.0876 210.22 68.7672C207.655 60.4467 208.991 56.8875 209.828 49.3211C214.036 60.5861 219.282 64.5397 221.211 60.806C223.141 57.0723 221.102 51.3451 220.423 46.8797C219.743 42.4144 219.625 38.0763 220.295 34.0514Z" fill="url(#g1)"/>
-        <defs>
-          <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(236.156 62.9249) rotate(-69.5998) scale(53.2525 34.6201)">
-            <stop stop-color="#FFECAC"/><stop offset="0.615385" stop-color="#EB4A00"/><stop offset="1" stop-color="#7C0606"/>
-          </radialGradient>
-        </defs>
-      </svg>
-      <span>Spark</span>
-    </a>
-    <a class="small" href="https://apps.apple.com/fr/app/spark-temps-d%C3%A9cran-focus/id6762640608">Télécharger</a>
-  </header>
+<div class="aura" aria-hidden="true"></div>
 
-  <section class="hero">
-    <h1>Reprends le contrôle de ton <em>attention.</em></h1>
-    <p class="lead">Spark bloque tes apps distrayantes et t'aide à atteindre tes objectifs, en solo ou entre amis.</p>
-    <a class="store" href="https://apps.apple.com/fr/app/spark-temps-d%C3%A9cran-focus/id6762640608" aria-label="Télécharger Spark dans l'App Store">
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon-180.png" alt="" width="36" height="36">Spark</a>
+  <div>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="hero">
+  <h1 data-lang="fr">Moins d'écran, plus de <span class="serif">vie.</span></h1>
+  <h1 data-lang="en">Less screen, more <span class="serif">life.</span></h1>
+  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.</p>
+  <p class="lead" data-lang="en">Spark blocks your apps your way. Your flame watches over you, and so do your friends.</p>
+
+  <div class="stores">
+    <a class="store" href="https://apps.apple.com/app/id6762640608">
       <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span><small>Télécharger dans</small>l'App Store</span>
+      <span><small data-lang="fr">Télécharger dans</small><small data-lang="en">Download on the</small>App Store</span>
     </a>
-  </section>
+    <!-- Lien Google Play : remplacer "#" par l'adresse de la fiche (la classe "soon" s'enlève toute seule). -->
+    <a class="store" id="play" href="#">
+      <svg viewBox="0 0 28 30" aria-hidden="true">
+        <path fill="#00D7FE" d="M1.2.7C.9 1 .7 1.6.7 2.3v25.4c0 .7.2 1.3.5 1.6l.1.1L15.5 15.2V14.8L1.3.6z"/>
+        <path fill="#FFCE00" d="M20.2 19.9l-4.7-4.7v-.4l4.7-4.7.1.1 5.6 3.2c1.6.9 1.6 2.4 0 3.3l-5.6 3.2z"/>
+        <path fill="#FF3A44" d="M20.3 19.8L15.5 15 1.2 29.3c.5.6 1.4.6 2.4.1l16.7-9.6"/>
+        <path fill="#00F076" d="M20.3 10.2L3.6.6C2.6 0 1.7.1 1.2.7L15.5 15z"/>
+      </svg>
+      <span><small data-lang="fr" data-soon="Bientôt sur">Disponible sur</small><small data-lang="en" data-soon="Coming soon on">Get it on</small>Google Play</span>
+    </a>
+  </div>
 
-  <section class="screens" aria-label="Aperçu de l'app">
-    <img src="assets/screen-1.jpg" width="900" height="1947" alt="Casse le scroll infini : tes apps distrayantes restent verrouillées.">
-    <img src="assets/screen-2.jpg" width="900" height="1947" alt="Le focus, ça se partage : suis tes amis et leurs sessions.">
-    <img src="assets/screen-3.jpg" width="900" height="1947" alt="Atteins enfin tes objectifs, en solo ou à plusieurs.">
-  </section>
-
-  <footer>
+  <nav class="links">
+    <a href="privacy/"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+    <a href="mailto:cyrilguerrin@gmail.com">Contact</a>
     <span>© 2026 Spark</span>
-    <nav>
-      <a href="privacy/">Confidentialité</a>
-      <a href="mailto:cyrilguerrin@gmail.com">Contact</a>
-    </nav>
-  </footer>
+  </nav>
+</main>
+
+<div class="bottom">
+  <img class="mascot" src="assets/mascot.jpg" width="880" height="880" alt="La flamme de Spark, toute contente">
 </div>
+
+<script src="assets/lang.js"></script>
+<script>
+  // Tant que le lien Google Play n'est pas renseigné : badge « Bientôt sur Google Play ».
+  (function () {
+    var play = document.getElementById("play");
+    if (play.getAttribute("href") === "#") {
+      play.classList.add("soon");
+      play.setAttribute("aria-disabled", "true");
+      play.querySelectorAll("small").forEach(function (s) { s.textContent = ""; });
+    }
+  })();
+</script>
 </body>
 </html>
