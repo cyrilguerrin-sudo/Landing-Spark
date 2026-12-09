@@ -55,8 +55,8 @@ a { color: inherit; }
   max-width: 1100px; margin: 0 auto; padding: 20px 16px;
 }
 .brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
-/* Le vrai logo « Spark » de l'app (SparkWord). */
-.brand img { display: block; width: auto; height: 28px; }
+/* Le vrai logo « spark » : lettres blanches, lueur crème sur le s, rouge sur le k (Logo/Spark-logo-transparent.png). */
+.brand img { display: block; width: auto; height: 46px; margin-left: -10px; }
 .top nav { display: flex; align-items: center; gap: 8px; }
 .top nav a, .lang button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
