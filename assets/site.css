@@ -25,7 +25,8 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--black); }
+/* Pas de rebond natif aux bords (il laissait voir un rectangle orange) : noir uni partout. */
+html { -webkit-text-size-adjust: 100%; background: var(--black); overscroll-behavior: none; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -36,6 +37,7 @@ body {
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overscroll-behavior: none;
 }
 a { color: inherit; }
 .serif {
@@ -52,8 +54,9 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1100px; margin: 0 auto; padding: 20px 16px;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
-.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+/* Le vrai logo « Spark » de l'app (SparkWord). */
+.brand img { display: block; width: auto; height: 28px; }
 .top nav { display: flex; align-items: center; gap: 8px; }
 .top nav a, .lang button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;

@@ -15,21 +15,12 @@
 <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  body { display: flex; flex-direction: column; }
+  #page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
   .top { width: 100%; }
-
-  /* Aura orange qui monte du bas, comme sur Home. */
-  .aura {
-    position: fixed; left: 50%; bottom: -35vh; z-index: 0;
-    width: max(900px, 140vw); height: 90vh; transform: translateX(-50%);
-    background: radial-gradient(ellipse at 50% 70%, rgba(235, 74, 0, 0.55) 0%, rgba(146, 0, 0, 0.32) 35%, transparent 68%);
-    filter: blur(30px);
-    pointer-events: none;
-  }
 
   .hero {
     position: relative; z-index: 2;
-    flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
     padding: clamp(16px, 6vh, 64px) 16px 0;
   }
   h1 {
@@ -64,43 +55,89 @@
   }
   .store.soon small::after { content: attr(data-soon); }
 
-  /* La flamme sort la tête du bas de l'écran. */
-  .mascot {
-    position: relative; z-index: 1;
-    display: block; margin: 24px auto 0;
-    width: min(400px, 76vw, 38svh); height: auto; aspect-ratio: 1;
-    /* fondu des bords du carré de l'icône dans le noir */
-    -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 62%, transparent 100%);
-    mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 62%, transparent 100%);
-    margin-bottom: -2px;
-    animation: float 5s ease-in-out infinite;
-    transform-origin: 50% 100%;
+  /* Vraies captures de l'app dans des iPhone 17 Pro. */
+  .phones {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: flex-start;
+    margin: clamp(48px, 9vh, 88px) auto 0; padding: 8px 16px 0; width: 100%;
+    --w: clamp(190px, 24vw, 290px);
   }
-  @keyframes float { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-4px); } }
+  .phone {
+    position: relative; flex: none; width: var(--w);
+    padding: calc(var(--w) * 0.032);
+    border-radius: calc(var(--w) * 0.175);
+    /* cadre titane : bord poli, tranche plus sombre */
+    background:
+      linear-gradient(145deg, #5a5d63 0%, #2a2c30 18%, #17181b 50%, #2b2d31 82%, #63666c 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      inset 0 0 0 calc(var(--w) * 0.011) #0b0b0c,
+      0 40px 80px -20px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  /* boutons sur la tranche */
+  .phone::before, .phone::after {
+    content: ""; position: absolute; width: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, #1a1b1e, #55585e);
+  }
+  .phone::before { left: -2px; top: 19%; height: 7%; box-shadow: 0 calc(var(--w) * 0.2) 0 #3a3c40; }
+  .phone::after { right: -2px; top: 27%; height: 11%; background: linear-gradient(270deg, #1a1b1e, #55585e); }
+  .phone .screen {
+    position: relative; overflow: hidden; background: #000;
+    border-radius: calc(var(--w) * 0.145);
+    aspect-ratio: 1320 / 2868;
+  }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Dynamic Island */
+  .phone .screen::after {
+    content: ""; position: absolute; left: 50%; top: 1.2%; transform: translateX(-50%);
+    width: 29%; height: 3.7%; border-radius: 999px; background: #000;
+  }
+  /* reflet discret sur la vitre */
+  .phone .screen::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 35%);
+  }
+  /* Les deux autres écrans glissés derrière, de chaque côté. */
+  .phone.center { z-index: 1; }
+  .phone.side {
+    position: absolute; left: 50%; top: calc(var(--w) * 0.14); z-index: 0;
+    width: calc(var(--w) * 0.92); filter: brightness(0.7);
+  }
+  .phone.left { transform: translateX(calc(-50% - var(--spread))) rotate(-6deg); }
+  .phone.right { transform: translateX(calc(-50% + var(--spread))) rotate(6deg); }
+  .phones { --spread: calc(var(--w) * 0.74); overflow: hidden; padding-bottom: 48px; }
+  @media (max-width: 600px) {
+    .phones { --w: 60vw; --spread: calc(var(--w) * 0.66); }
+  }
+
+  /* La flamme sort la tête du bas de la page, sur l'aura orange (comme Home). */
+  .bottom {
+    position: relative; margin-top: auto; overflow: hidden; overflow-x: clip; overflow-y: visible;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .bottom .aura {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(255, 90, 31, 0.6) 0%, rgba(211, 25, 47, 0.3) 45%, rgba(0, 0, 0, 0) 100%);
+  }
+  .flame-stage { position: relative; z-index: 1; width: 100%; flex: none; }
+  #flame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); -webkit-tap-highlight-color: transparent; }
 
   .links {
+    position: relative; z-index: 2;
     display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px;
-    margin-top: 18px; color: var(--text-faint); font-size: 14px;
+    margin-top: clamp(48px, 8vh, 80px); color: var(--text-faint); font-size: 14px;
   }
   .links a, .links span { padding: 12px 0; line-height: 20px; }
   .links a { color: var(--text-soft); text-decoration: none; }
   .links a:hover { color: var(--cream); }
-  .bottom { position: relative; margin-top: auto; padding-top: 8px; }
 
   /* Avant la sortie (classe "prelaunch" sur <body>) : liste d'attente à la place des badges.
      Le jour de la sortie : retirer la classe "prelaunch", les badges reviennent. */
-  .soon-pill, .waitlist, .prelaunch-only { display: none; }
+  .waitlist, .prelaunch-only { display: none; }
   body.prelaunch .prelaunch-only { display: inline; }
   body.prelaunch .stores { display: none; }
-  body.prelaunch .soon-pill { display: inline-flex; }
   body.prelaunch .waitlist { display: block; }
-  .soon-pill {
-    align-items: center; gap: 8px; margin-bottom: 20px; padding: 8px 14px;
-    border: 1px solid rgba(255, 236, 172, 0.35); border-radius: 999px;
-    color: var(--cream); font-size: 14px; font-weight: 600;
-  }
-  .soon-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--cream); animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   .waitlist { width: 100%; max-width: 460px; }
   .waitlist form { display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
   .waitlist input[type="email"] {
@@ -129,10 +166,10 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="prelaunch">
-<div class="aura" aria-hidden="true"></div>
+<div id="page">
 
 <header class="top">
-  <a class="brand" href="./"><img src="assets/icon-180.png" alt="" width="36" height="36">Spark</a>
+  <a class="brand" href="./" aria-label="Spark"><img src="assets/spark-word.svg" alt="Spark" width="84" height="30"></a>
   <div>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-set-lang="fr">FR</button>
@@ -142,7 +179,6 @@
 </header>
 
 <main class="hero">
-  <span class="soon-pill"><i aria-hidden="true"></i><span data-lang="fr">Bientôt disponible</span><span data-lang="en">Coming soon</span></span>
   <h1 data-lang="fr">Moins d'écran, plus de <span class="serif">vie.</span></h1>
   <h1 data-lang="en">Less screen, more <span class="serif">life.</span></h1>
   <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.<span class="prelaunch-only"> Il arrive très bientôt sur iPhone et Android.</span></p>
@@ -177,18 +213,27 @@
     </a>
   </div>
 
+</main>
+
+<section class="phones" aria-label="Spark sur iPhone">
+  <div class="phone side left"><div class="screen"><img src="assets/screens/regles.jpg" width="720" height="1564" alt="Choisir une règle de blocage toute prête dans Spark" loading="lazy"></div></div>
+  <div class="phone center"><div class="screen"><img src="assets/screens/home.jpg" width="720" height="1564" alt="L'accueil de Spark : le temps gagné aujourd'hui et la flamme"></div></div>
+  <div class="phone side right"><div class="screen"><img src="assets/screens/amis.jpg" width="720" height="1564" alt="Mes amis dans Spark : qui scrolle le plus aujourd'hui" loading="lazy"></div></div>
+</section>
+
+<div class="bottom">
+  <div class="aura" aria-hidden="true"></div>
   <nav class="links">
     <a href="privacy/"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
     <a href="mailto:cyrilguerrin@gmail.com">Contact</a>
     <span>© 2026 Spark</span>
   </nav>
-</main>
-
-<div class="bottom">
-  <img class="mascot" src="assets/mascot.jpg" width="880" height="880" alt="La flamme de Spark, toute contente">
+  <div class="flame-stage"><canvas id="flame" role="img" aria-label="La flamme de Spark"></canvas></div>
+</div>
 </div>
 
 <script src="assets/lang.js"></script>
+<script src="assets/flame.js"></script>
 <script>
   // Liste d'attente → Google Sheet (Apps Script déployé en application web).
   var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbwEAV5pguvlz1aRXlyjG-PyPedqZei9eWBoHtoLtcE4K1EYVElbjXMr9DtAhsqZRr6kcQ/exec";
