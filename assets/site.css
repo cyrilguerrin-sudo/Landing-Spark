@@ -54,9 +54,11 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1100px; margin: 0 auto; padding: 20px 16px;
 }
-.brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; }
 /* Le vrai logo « spark » : lettres blanches, lueur crème sur le s, rouge sur le k (Logo/Spark-logo-transparent.png). */
-.brand img { display: block; width: auto; height: 46px; margin-left: -10px; }
+.brand img { display: block; }
+.brand .icon { width: 32px; height: 32px; border-radius: 8px; }
+.brand .word { width: auto; height: 31px; }
 .top nav { display: flex; align-items: center; gap: 8px; }
 .top nav a, .lang button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -64,8 +66,12 @@ a { color: inherit; }
 }
 .top nav a:hover { color: var(--cream); }
 .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--stroke); }
-.lang button { min-height: 38px; padding: 0 12px; border: 0; background: transparent; cursor: pointer; font-weight: 700; font-size: 13px; }
-.lang button[aria-pressed="true"] { background: var(--cream); color: var(--black); }
+/* Drapeaux : celui de la langue affichée en pleine couleur, l'autre estompé. */
+.lang button { min-height: 38px; padding: 0 10px; border: 0; background: transparent; cursor: pointer; }
+.lang button svg { display: block; width: 24px; height: 16px; border-radius: 3px; opacity: 0.4; filter: grayscale(0.6); transition: opacity 0.2s ease, filter 0.2s ease; }
+.lang button:hover svg { opacity: 0.75; }
+.lang button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.12); }
+.lang button[aria-pressed="true"] svg { opacity: 1; filter: none; }
 
 /* Une langue à la fois */
 html[lang="fr"] [data-lang="en"], html[lang="en"] [data-lang="fr"] { display: none !important; }
