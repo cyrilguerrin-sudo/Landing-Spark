@@ -132,40 +132,12 @@
   .links a { color: var(--text-soft); text-decoration: none; }
   .links a:hover { color: var(--cream); }
 
-  /* Avant la sortie (classe "prelaunch" sur <body>) : liste d'attente à la place des badges.
-     Le jour de la sortie : retirer la classe "prelaunch", les badges reviennent. */
-  .waitlist, .prelaunch-only { display: none; }
-  body.prelaunch .prelaunch-only { display: inline; }
-  body.prelaunch .stores { display: none; }
-  body.prelaunch .waitlist { display: block; }
-  .waitlist { width: 100%; max-width: 460px; }
-  .waitlist form { display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
-  .waitlist input[type="email"] {
-    flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 0; outline: 0;
-    background: transparent; color: var(--text); font: 500 16px "Inter", sans-serif;
-  }
-  .waitlist input::placeholder { color: var(--text-faint); }
-  .waitlist button {
-    flex: none; height: 48px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
-    background: var(--cream); color: var(--black); font: 700 16px "Inter", sans-serif;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .waitlist button:hover { transform: scale(1.03); box-shadow: 0 0 30px rgba(255, 236, 172, 0.35); }
-  .waitlist button:disabled { opacity: 0.6; cursor: default; transform: none; }
-  .waitlist .hp { position: absolute; left: -9999px; }
-  .waitlist .note { margin: 12px 0 0; color: var(--text-faint); font-size: 13px; line-height: 1.5; }
-  .waitlist .note a { color: var(--text-soft); }
-  .waitlist .done { display: none; padding: 16px 20px; font-size: 17px; font-weight: 600; }
-  .waitlist .error { display: none; margin: 10px 0 0; color: #FF8A65; font-size: 14px; }
-  .waitlist.is-done form, .waitlist.is-done .note { display: none; }
-  .waitlist.is-done .done { display: block; }
-  .waitlist.is-error .error { display: block; }
 </style>
 <!-- Vercel Web Analytics : visites du site, sans cookie. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body class="prelaunch">
+<body>
 <div id="page">
 
 <header class="top">
@@ -181,23 +153,11 @@
 <main class="hero">
   <h1 data-lang="fr">Moins d'écran, plus de <span class="serif">vie.</span></h1>
   <h1 data-lang="en">Less screen, more <span class="serif">life.</span></h1>
-  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.<span class="prelaunch-only"> Il arrive très bientôt sur iPhone et Android.</span></p>
-  <p class="lead" data-lang="en">Spark blocks your apps your way. Your flame watches over you, and so do your friends.<span class="prelaunch-only"> Coming very soon on iPhone and Android.</span></p>
-
-  <!-- Liste d'attente : les e-mails partent dans le Google Sheet (adresse du script dans WAITLIST_URL, plus bas). -->
-  <div class="waitlist" id="waitlist">
-    <form class="frosted" novalidate>
-      <input type="email" name="email" required autocomplete="email" inputmode="email" data-ph-fr="Ton e-mail" data-ph-en="Your email" aria-label="E-mail">
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit"><span data-lang="fr">Me prévenir</span><span data-lang="en">Notify me</span></button>
-    </form>
-    <p class="note"><span data-lang="fr">Un seul e-mail, le jour de la sortie. Rien d'autre.</span><span data-lang="en">One email, on launch day. Nothing else.</span> <a href="privacy/"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a></p>
-    <p class="error" role="alert"><span data-lang="fr">Oups, ça n'est pas passé. Vérifie ton e-mail et réessaie.</span><span data-lang="en">Oops, that didn't work. Check your email and try again.</span></p>
-    <div class="done frosted" role="status"><span data-lang="fr">C'est noté ! 🔥 On te prévient dès que Spark sort.</span><span data-lang="en">You're in! 🔥 We'll let you know as soon as Spark is out.</span></div>
-  </div>
+  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.<span class="avail"> Disponible sur iPhone, et sur Android dès le 15 décembre.</span></p>
+  <p class="lead" data-lang="en">Spark blocks your apps your way. Your flame watches over you, and so do your friends.<span class="avail"> Out now on iPhone, and on Android from December 15.</span></p>
 
   <div class="stores">
-    <a class="store" href="https://apps.apple.com/app/id6762640608">
+    <a class="store" href="https://apps.apple.com/app/spark-r%C3%A9duire-temps-d%C3%A9cran/id6762640608">
       <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
       <span><small data-lang="fr">Télécharger dans</small><small data-lang="en">Download on the</small>App Store</span>
     </a>
@@ -209,7 +169,7 @@
         <path fill="#FF3A44" d="M20.3 19.8L15.5 15 1.2 29.3c.5.6 1.4.6 2.4.1l16.7-9.6"/>
         <path fill="#00F076" d="M20.3 10.2L3.6.6C2.6 0 1.7.1 1.2.7L15.5 15z"/>
       </svg>
-      <span><small data-lang="fr" data-soon="Bientôt sur">Disponible sur</small><small data-lang="en" data-soon="Coming soon on">Get it on</small>Google Play</span>
+      <span><small data-lang="fr" data-soon="Le 15 décembre sur">Disponible sur</small><small data-lang="en" data-soon="December 15 on">Get it on</small>Google Play</span>
     </a>
   </div>
 
@@ -234,44 +194,6 @@
 
 <script src="assets/lang.js"></script>
 <script src="assets/flame.js"></script>
-<script>
-  // Liste d'attente → Google Sheet (Apps Script déployé en application web).
-  var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbwEAV5pguvlz1aRXlyjG-PyPedqZei9eWBoHtoLtcE4K1EYVElbjXMr9DtAhsqZRr6kcQ/exec";
-  (function () {
-    var box = document.getElementById("waitlist");
-    var form = box.querySelector("form");
-    var input = form.querySelector('input[type="email"]');
-    var button = form.querySelector("button");
-
-    // Texte indicatif dans la langue affichée.
-    function placeholder() { input.placeholder = input.getAttribute("data-ph-" + document.documentElement.lang) || ""; }
-    placeholder();
-    new MutationObserver(placeholder).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      box.classList.remove("is-error");
-      var email = input.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { box.classList.add("is-error"); input.focus(); return; }
-      if (form.website.value) { box.classList.add("is-done"); return; } // robot
-
-      button.disabled = true;
-      var body = new URLSearchParams({
-        email: email,
-        lang: document.documentElement.lang,
-        source: new URLSearchParams(location.search).get("utm_source") || document.referrer || "direct"
-      });
-      // "no-cors" : Google ne renvoie pas d'en-tête CORS, on ne lit pas la réponse.
-      fetch(WAITLIST_URL, { method: "POST", mode: "no-cors", body: body })
-        .then(function () {
-          box.classList.add("is-done");
-          if (window.va) window.va("event", { name: "waitlist_signup" });
-        })
-        .catch(function () { box.classList.add("is-error"); })
-        .finally(function () { button.disabled = false; });
-    });
-  })();
-</script>
 <script>
   // Tant que le lien Google Play n'est pas renseigné : badge « Bientôt sur Google Play ».
   (function () {
