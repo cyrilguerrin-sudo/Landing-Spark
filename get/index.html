@@ -26,6 +26,14 @@
     var GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.cyrilguerrin.spark";
     var ua = navigator.userAgent;
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    // Lien d'un journal (2026-12-25) : ?j=…&k=…. Avec Spark, l'iPhone ouvre
+    // l'app sans passer par ici ; sinon (ou depuis Instagram…), deux boutons.
+    var q = new URLSearchParams(location.search), j = q.get("j"), k = q.get("k"), ok = /^[A-Za-z0-9]{1,64}$/;
+    if (ok.test(j || "") && ok.test(k || "")) {
+      document.documentElement.className = "journal" + (ios ? " ios" : "");
+      window.sparkJournal = "spark://journal/" + j + "/" + k;
+      return;
+    }
     if (ios) location.replace(APP_STORE);
     else if (/Android/.test(ua)) location.replace(GOOGLE_PLAY);
   })();
@@ -50,17 +58,29 @@
   [data-lang="en"] { display: none; }
   html[lang="en"] [data-lang="fr"] { display: none; }
   html[lang="en"] [data-lang="en"] { display: initial; }
+  .for-journal { display: none; }
+  .journal .for-journal { display: block; }
+  .journal .for-app { display: none; }
+  .open {
+    display: none; align-items: center; justify-content: center; height: 56px; padding: 0 32px; border-radius: 28px;
+    background: #FFECAC; color: #000; font-weight: 800; font-size: 18px; text-decoration: none;
+  }
+  .journal.ios .open { display: inline-flex; }
 </style>
 </head>
 <body>
   <img class="flame" src="/assets/og.jpg" alt="">
-  <h1><span data-lang="fr">Rejoins-moi sur Spark</span><span data-lang="en">Join me on Spark</span></h1>
-  <p><span data-lang="fr">Bloque tes apps à ta façon, avec tes amis.</span><span data-lang="en">Block your apps your way, with your friends.</span></p>
+  <h1 class="for-app"><span data-lang="fr">Rejoins-moi sur Spark</span><span data-lang="en">Join me on Spark</span></h1>
+  <p class="for-app"><span data-lang="fr">Bloque tes apps à ta façon, avec tes amis.</span><span data-lang="en">Block your apps your way, with your friends.</span></p>
+  <h1 class="for-journal"><span data-lang="fr">On t'ouvre un journal</span><span data-lang="en">A journal is open for you</span></h1>
+  <p class="for-journal"><span data-lang="fr">Remplissez-le ensemble, avec vos photos et vos mots. Pas encore Spark ? Installe l'app, puis retouche ce lien. (Les journaux partagés sont sur iPhone pour l'instant.)</span><span data-lang="en">Fill it together with your photos and words. No Spark yet? Install the app, then tap this link again. (Shared journals are on iPhone for now.)</span></p>
+  <a class="open" id="open"><span data-lang="fr">Ouvrir le journal</span><span data-lang="en">Open the journal</span></a>
   <div class="stores">
     <a href="https://apps.apple.com/app/id6762640608">App Store</a>
     <a href="https://play.google.com/store/apps/details?id=com.cyrilguerrin.spark">Google Play</a>
   </div>
   <script>
+    if (window.sparkJournal) document.getElementById("open").href = window.sparkJournal;
     if (!/^fr\b/i.test(navigator.language || "fr")) document.documentElement.lang = "en";
   </script>
 </body>

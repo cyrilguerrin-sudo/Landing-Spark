@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["SZJHX749GZ.com.cyrilguerrin.spark"],
+        "components": [
+          { "/": "/get", "?": { "j": "?*", "k": "?*" }, "comment": "Lien d'invitation à un journal" },
+          { "/": "/get/", "?": { "j": "?*", "k": "?*" } }
+        ]
+      }
+    ]
+  }
+}
