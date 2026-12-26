@@ -4,249 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spark · Moins d'écran, plus de vie</title>
-<meta name="description" content="Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi. Sur iPhone et Android.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="Spark bloque tes apps à ta façon, et garde ce que tu vis dans un journal. Sur iPhone et Android.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sparkscreentime.app/">
 <meta property="og:title" content="Spark · Moins d'écran, plus de vie">
-<meta property="og:description" content="Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.">
+<meta property="og:description" content="Bloque tes apps à ta façon, garde ce que tu vis. Sur iPhone et Android.">
 <meta property="og:image" content="https://sparkscreentime.app/assets/og.jpg">
-<meta name="apple-itunes-app" content="app-id=6762640608">
+<link rel="canonical" href="https://sparkscreentime.app/">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  #page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
-  .top { width: 100%; }
+  h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1; }
+  h2 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.04; }
+  .lead { margin: 16px auto 0; max-width: 500px; color: var(--soft); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: pretty; }
 
-  .hero {
-    position: relative; z-index: 2;
+  /* Accueil : la lueur monte du bas, comme sur Home. */
+  .hero { overflow-x: clip;
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: clamp(16px, 6vh, 64px) 16px 0;
+    min-height: calc(100svh - 72px); padding: clamp(12px, 5vh, 56px) 16px 0;
+    background: linear-gradient(to top, #FFFFFF 0, rgba(255, 255, 255, 0) 150px), radial-gradient(ellipse 110% 52% at 50% 92%, #FFD9B8 0%, #FFEFDC 45%, rgba(255, 255, 255, 0) 100%);
   }
-  h1 {
-    margin: 0; max-width: 820px; text-wrap: balance;
-    font-weight: 800; font-size: clamp(42px, 8.5vw, 76px); line-height: 1; letter-spacing: -0.045em;
-  }
-  .lead {
-    margin: 16px auto 28px; max-width: 520px;
-    color: var(--text-soft); font-size: clamp(17px, 2.3vw, 20px); line-height: 1.5;
-  }
-
-  /* Badges des stores (mise en page des badges officiels). */
-  .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .stores { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
   .store {
-    display: inline-flex; align-items: center; gap: 10px;
-    height: 58px; padding: 0 20px 0 16px; min-width: 196px;
-    background: #000; color: #fff; text-decoration: none;
-    border: 1px solid #A6A6A6; border-radius: 12px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: inline-flex; align-items: center; gap: 9px; height: 54px; padding: 0 18px 0 14px;
+    background: #000; color: #fff; text-decoration: none; border-radius: 12px; white-space: nowrap;
   }
-  .store:hover { transform: scale(1.04); box-shadow: 0 0 36px rgba(235, 74, 0, 0.35); }
-  .store svg { width: 28px; height: 30px; flex: none; }
-  .store span { display: flex; flex-direction: column; text-align: left; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-  .store small { font-size: 11px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
-  .store.soon { opacity: 0.55; pointer-events: none; }
-  @media (max-width: 480px) {
-    .stores { gap: 10px; flex-wrap: nowrap; }
-    .store { min-width: 0; height: 50px; padding: 0 14px 0 12px; gap: 8px; }
-    .store svg { width: 22px; height: 24px; }
-    .store span { font-size: 17px; }
-    .store small { font-size: 9.5px; }
-  }
-  .store.soon small::after { content: attr(data-soon); }
+  .store:hover { background: #26262B; }
+  .store svg { width: 24px; height: 27px; flex: none; }
+  .store span { display: flex; flex-direction: column; text-align: left; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .store small { font-size: 10.5px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
+  @media (max-width: 360px) { .store { padding: 0 12px 0 10px; } .store span { font-size: 16px; } .store small { font-size: 9.5px; } }
 
-  /* Vraies captures de l'app dans des iPhone 17 Pro. */
+  /* Ce que dit la flamme : sa bulle de pensée. */
+  .says {
+    position: relative; margin-top: auto; padding: 14px 24px; border-radius: 30px;
+    background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(11, 11, 15, 0.06);
+    font: italic 400 22px/1.25 "Instrument Serif", Georgia, serif;
+  }
+  .hero .gap { height: 28px; flex: none; }
+  .says::before, .says::after { content: ""; position: absolute; left: 50%; border-radius: 50%; background: rgba(255, 255, 255, 0.95); }
+  .says::before { bottom: -14px; width: 11px; height: 11px; margin-left: -4px; }
+  .says::after { bottom: -23px; width: 6px; height: 6px; margin-left: 4px; }
+  .stage { position: relative; width: 100%; flex: none; margin-top: 12px; }
+  .stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  section { padding: clamp(88px, 15vh, 160px) 16px 0; }
+
+  /* La règle qui se lit comme une phrase, avec ses mots à toucher (comme dans l'app). */
+  .rule { max-width: 860px; margin: 0 auto; }
+  .sentence { margin: 24px 0 0; font-weight: 800; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.36; letter-spacing: -0.035em; min-height: 4.1em; }
+  .sentence button {
+    display: inline; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+    font: inherit; letter-spacing: inherit;
+    text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.16em;
+  }
+  .what { color: #7A1A06; } .when { color: #1C6FD1; } .how { color: #C24E05; }
+  .hint { margin: 14px 0 0; color: var(--faint); font-size: 16px; }
+
+  .journal { text-align: center; overflow: hidden; }
   .phones {
-    position: relative; z-index: 2;
-    display: flex; justify-content: center; align-items: flex-start;
-    margin: clamp(48px, 9vh, 88px) auto 0; padding: 8px 16px 0; width: 100%;
-    --w: clamp(190px, 24vw, 290px);
+    display: flex; justify-content: center; gap: clamp(20px, 3.4vw, 44px);
+    max-width: 1100px; margin: 48px auto 0; padding: 4px 0 24px;
   }
-  .phone {
-    position: relative; flex: none; width: var(--w);
-    padding: calc(var(--w) * 0.032);
-    border-radius: calc(var(--w) * 0.175);
-    /* cadre titane : bord poli, tranche plus sombre */
-    background:
-      linear-gradient(145deg, #5a5d63 0%, #2a2c30 18%, #17181b 50%, #2b2d31 82%, #63666c 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-      inset 0 0 0 calc(var(--w) * 0.011) #0b0b0c,
-      0 40px 80px -20px rgba(0, 0, 0, 0.9),
-      0 0 0 1px rgba(0, 0, 0, 0.6);
-  }
-  /* boutons sur la tranche */
-  .phone::before, .phone::after {
-    content: ""; position: absolute; width: 3px; border-radius: 2px;
-    background: linear-gradient(90deg, #1a1b1e, #55585e);
-  }
-  .phone::before { left: -2px; top: 19%; height: 7%; box-shadow: 0 calc(var(--w) * 0.2) 0 #3a3c40; }
-  .phone::after { right: -2px; top: 27%; height: 11%; background: linear-gradient(270deg, #1a1b1e, #55585e); }
-  .phone .screen {
-    position: relative; overflow: hidden; background: #000;
-    border-radius: calc(var(--w) * 0.145);
-    aspect-ratio: 1320 / 2868;
-  }
-  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Dynamic Island */
-  .phone .screen::after {
-    content: ""; position: absolute; left: 50%; top: 1.2%; transform: translateX(-50%);
-    width: 29%; height: 3.7%; border-radius: 999px; background: #000;
-  }
-  /* reflet discret sur la vitre */
-  .phone .screen::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 35%);
-  }
-  /* Les deux autres écrans glissés derrière, de chaque côté. */
-  .phone.center { z-index: 1; }
-  .phone.side {
-    position: absolute; left: 50%; top: calc(var(--w) * 0.14); z-index: 0;
-    width: calc(var(--w) * 0.92); filter: brightness(0.7);
-  }
-  .phone.left { transform: translateX(calc(-50% - var(--spread))) rotate(-6deg); }
-  .phone.right { transform: translateX(calc(-50% + var(--spread))) rotate(6deg); }
-  .phones { --spread: calc(var(--w) * 0.74); overflow: hidden; padding-bottom: 48px; }
-  @media (max-width: 600px) {
-    .phones { --w: 60vw; --spread: calc(var(--w) * 0.66); }
+  .phone { flex: 0 1 280px; margin: 0; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 13.5% / 6.3%; border: 7px solid var(--ink); background: var(--paper); }
+  .phone figcaption { margin-top: 16px; font-size: 16px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
+  @media (max-width: 760px) {
+    .phones { justify-content: flex-start; margin-inline: -16px; padding-inline: calc(50vw - 125px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .phones::-webkit-scrollbar { display: none; }
+    .phone { flex: 0 0 250px; scroll-snap-align: center; }
   }
 
-  /* La flamme sort la tête du bas de la page, sur l'aura orange (comme Home). */
-  .bottom {
-    position: relative; margin-top: auto; overflow: hidden; overflow-x: clip; overflow-y: visible;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .bottom .aura {
-    position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(255, 90, 31, 0.6) 0%, rgba(211, 25, 47, 0.3) 45%, rgba(0, 0, 0, 0) 100%);
-  }
-  .flame-stage { position: relative; z-index: 1; width: 100%; flex: none; }
-  #flame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); -webkit-tap-highlight-color: transparent; }
+  .private { max-width: 860px; margin: 0 auto; }
+  .private p { margin: 18px 0 0; max-width: 560px; color: var(--soft); font-size: 18px; line-height: 1.55; }
+  .private a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 
-  .links {
-    position: relative; z-index: 2;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px;
-    margin-top: clamp(48px, 8vh, 80px); color: var(--text-faint); font-size: 14px;
+  .end {
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse 110% 62% at 50% 100%, #FFD9B8 0%, #FFEFDC 45%, rgba(255, 255, 255, 0) 100%);
   }
-  .links a, .links span { padding: 12px 0; line-height: 20px; }
-  .links a { color: var(--text-soft); text-decoration: none; }
-  .links a:hover { color: var(--cream); }
-
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: 28px; font-size: 15px; color: var(--soft); }
+  .links a, .links span { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .links a:hover { color: var(--ink); text-decoration: underline; }
 </style>
 <!-- Vercel Web Analytics : visites du site, sans cookie. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div id="page">
 
 <header class="top">
-  <a class="brand" href="./" aria-label="Spark"><img class="icon" src="assets/icon-180.png" alt="" width="32" height="32"><img class="word" src="assets/spark-logo.png" alt="Spark" width="87" height="31"></a>
-  <div>
-    <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" data-set-lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
-      <button type="button" data-set-lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk-c"><path d="M0 0v40h60V0z"/></clipPath><clipPath id="uk-t"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk-c)"><path d="M0 0v40h60V0z" fill="#012169"/><path d="M0 0l60 40m0-40L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40m0-40L0 40" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></button>
-    </div>
+  <a class="brand" href="./" aria-label="Spark"><img src="assets/spark-wordmark.png" alt="Spark" width="71" height="24"></a>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+    <button type="button" data-set-lang="en" aria-label="English">EN</button>
   </div>
 </header>
 
-<main class="hero">
+<main>
+<div class="hero">
   <h1 data-lang="fr">Moins d'écran, plus de <span class="serif">vie.</span></h1>
   <h1 data-lang="en">Less screen, more <span class="serif">life.</span></h1>
-  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon. Ta flamme veille sur toi, et tes amis aussi.<span class="avail"> Disponible sur iPhone et Android.</span></p>
-  <p class="lead" data-lang="en">Spark blocks your apps your way. Your flame watches over you, and so do your friends.<span class="avail"> Out now on iPhone and Android.</span></p>
-
+  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon, et garde ce que tu vis pendant ce temps.</p>
+  <p class="lead" data-lang="en">Spark blocks your apps your way, and keeps what you live in the meantime.</p>
   <div class="stores">
-    <a class="store" data-store="app_store" href="https://apps.apple.com/app/spark-r%C3%A9duire-temps-d%C3%A9cran/id6762640608">
+    <a class="store" data-store="app_store" href="https://apps.apple.com/app/id6762640608">
       <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span><small data-lang="fr">Télécharger dans</small><small data-lang="en">Download on the</small>App Store</span>
+      <span><small data-lang="fr">Télécharger dans l'</small><small data-lang="en">Download on the</small>App Store</span>
     </a>
-    <!-- Sortie Android le 15 décembre 2026. -->
-    <a class="store" id="play" data-store="google_play" href="https://play.google.com/store/apps/details?id=com.cyrilguerrin.spark">
+    <a class="store" data-store="google_play" href="https://play.google.com/store/apps/details?id=com.cyrilguerrin.spark">
       <svg viewBox="0 0 28 30" aria-hidden="true">
         <path fill="#00D7FE" d="M1.2.7C.9 1 .7 1.6.7 2.3v25.4c0 .7.2 1.3.5 1.6l.1.1L15.5 15.2V14.8L1.3.6z"/>
         <path fill="#FFCE00" d="M20.2 19.9l-4.7-4.7v-.4l4.7-4.7.1.1 5.6 3.2c1.6.9 1.6 2.4 0 3.3l-5.6 3.2z"/>
         <path fill="#FF3A44" d="M20.3 19.8L15.5 15 1.2 29.3c.5.6 1.4.6 2.4.1l16.7-9.6"/>
         <path fill="#00F076" d="M20.3 10.2L3.6.6C2.6 0 1.7.1 1.2.7L15.5 15z"/>
       </svg>
-      <span><small data-lang="fr" data-soon="Le 15 décembre sur">Disponible sur</small><small data-lang="en" data-soon="December 15 on">Get it on</small>Google Play</span>
+      <span><small data-lang="fr">Disponible sur</small><small data-lang="en">Get it on</small>Google Play</span>
     </a>
   </div>
+  <div class="gap"></div>
+  <div class="says" id="says" aria-live="polite"></div>
+  <div class="stage"><canvas id="flame" role="img" aria-label="La flamme de Spark"></canvas></div>
+</div>
 
-</main>
-
-<section class="phones" aria-label="Spark sur iPhone">
-  <div class="phone side left"><div class="screen"><img src="assets/screens/regles.jpg" width="720" height="1564" alt="Choisir une règle de blocage toute prête dans Spark" loading="lazy"></div></div>
-  <div class="phone center"><div class="screen"><img src="assets/screens/home.jpg" width="720" height="1564" alt="L'accueil de Spark : le temps gagné aujourd'hui et la flamme"></div></div>
-  <div class="phone side right"><div class="screen"><img src="assets/screens/amis.jpg" width="720" height="1564" alt="Mes amis dans Spark : qui scrolle le plus aujourd'hui" loading="lazy"></div></div>
+<section class="rule">
+  <h2 data-lang="fr">Tes apps, <span class="serif">tes règles</span></h2>
+  <h2 data-lang="en">Your apps, <span class="serif">your rules</span></h2>
+  <p class="hint" data-lang="fr">Touche les mots soulignés pour changer la règle.</p>
+  <p class="hint" data-lang="en">Tap the underlined words to change the rule.</p>
+  <p class="sentence"><span data-lang="fr">Spark bloque</span><span data-lang="en">Spark blocks</span>
+    <button type="button" class="what" data-word="what"></button> <button type="button" class="when" data-word="when"></button>, <button type="button" class="how" data-word="how"></button>.</p>
 </section>
 
-<div class="bottom">
-  <div class="aura" aria-hidden="true"></div>
+<section class="journal">
+  <h2 data-lang="fr">Ton journal est <span class="serif">dans ta flamme</span></h2>
+  <h2 data-lang="en">Your journal lives <span class="serif">in your flame</span></h2>
+  <div class="phones">
+    <figure class="phone">
+      <img data-lang="fr" src="assets/screens/home-fr.jpg" width="720" height="1558" alt="L'accueil de Spark : la flamme propose de raconter sa journée" loading="lazy">
+      <img data-lang="en" src="assets/screens/home-en.jpg" width="720" height="1558" alt="Spark's home: the flame offers to tell your day" loading="lazy">
+      <figcaption><span data-lang="fr">Le jour, ta flamme garde tes apps. Touche-la pour entrer.</span><span data-lang="en">By day, your flame guards your apps. Tap to step inside.</span></figcaption>
+    </figure>
+    <figure class="phone">
+      <img data-lang="fr" src="assets/screens/shelf-fr.jpg" width="720" height="1558" alt="L'étagère de journaux dans la flamme" loading="lazy">
+      <img data-lang="en" src="assets/screens/shelf-en.jpg" width="720" height="1558" alt="The shelf of journals inside the flame" loading="lazy">
+      <figcaption><span data-lang="fr">Ton journal, rien qu'à toi. Et d'autres, à remplir avec tes amis.</span><span data-lang="en">Your journal, just for you. And others to fill with your friends.</span></figcaption>
+    </figure>
+    <figure class="phone">
+      <img data-lang="fr" src="assets/screens/album-fr.jpg" width="720" height="1558" alt="Une page du journal avec une photo collée" loading="lazy">
+      <img data-lang="en" src="assets/screens/album-en.jpg" width="720" height="1558" alt="A journal page with a taped photo" loading="lazy">
+      <figcaption><span data-lang="fr">Une photo, un mot. Page après page, tu vois tout ce que tu as vécu.</span><span data-lang="en">A photo, a word. Page after page, you see everything you lived.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="private">
+  <h2 data-lang="fr">Et ça ne regarde <span class="serif">que toi</span></h2>
+  <h2 data-lang="en">And it's <span class="serif">nobody else's</span> business</h2>
+  <p data-lang="fr">Les apps que tu bloques et ton journal personnel restent sur ton téléphone. Un journal partagé n'est visible que de ses membres. Pas de publicité, pas de revente de données. <a href="privacy/">Voir le détail</a></p>
+  <p data-lang="en">The apps you block and your personal journal stay on your phone. A shared journal is only visible to its members. No ads, no selling of data. <a href="privacy/">See the details</a></p>
+</section>
+
+<section class="end">
+  <h2 data-lang="fr">Allez, pose <span class="serif">ce téléphone</span></h2>
+  <h2 data-lang="en">Now put <span class="serif">that phone</span> down</h2>
+  <div class="stores">
+    <a class="store" data-store="app_store" href="https://apps.apple.com/app/id6762640608">
+      <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      <span><small data-lang="fr">Télécharger dans l'</small><small data-lang="en">Download on the</small>App Store</span>
+    </a>
+    <a class="store" data-store="google_play" href="https://play.google.com/store/apps/details?id=com.cyrilguerrin.spark">
+      <svg viewBox="0 0 28 30" aria-hidden="true">
+        <path fill="#00D7FE" d="M1.2.7C.9 1 .7 1.6.7 2.3v25.4c0 .7.2 1.3.5 1.6l.1.1L15.5 15.2V14.8L1.3.6z"/>
+        <path fill="#FFCE00" d="M20.2 19.9l-4.7-4.7v-.4l4.7-4.7.1.1 5.6 3.2c1.6.9 1.6 2.4 0 3.3l-5.6 3.2z"/>
+        <path fill="#FF3A44" d="M20.3 19.8L15.5 15 1.2 29.3c.5.6 1.4.6 2.4.1l16.7-9.6"/>
+        <path fill="#00F076" d="M20.3 10.2L3.6.6C2.6 0 1.7.1 1.2.7L15.5 15z"/>
+      </svg>
+      <span><small data-lang="fr">Disponible sur</small><small data-lang="en">Get it on</small>Google Play</span>
+    </a>
+  </div>
   <nav class="links">
     <a href="privacy/"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
     <a href="mailto:cyrilguerrin@gmail.com">Contact</a>
     <span>© 2026 Spark</span>
   </nav>
-  <div class="flame-stage"><canvas id="flame" role="img" aria-label="La flamme de Spark"></canvas></div>
-</div>
-</div>
+  <div class="stage"><canvas id="flame-end" role="img" aria-label="La flamme de Spark"></canvas></div>
+</section>
+</main>
 
 <script src="assets/lang.js"></script>
 <script src="assets/flame.js"></script>
+<script src="assets/track.js"></script>
 <script>
-  // Visites du site → Google Sheet « Spark — visites du site » (Apps Script déployé en application web).
-  // Rien de personnel : ni cookie, ni IP, ni identifiant gardé. L'id ne vit que le temps de la page,
-  // pour relier un clic sur un badge à sa visite.
-  var TRACK_URL = "https://script.google.com/macros/s/AKfycbwEAV5pguvlz1aRXlyjG-PyPedqZei9eWBoHtoLtcE4K1EYVElbjXMr9DtAhsqZRr6kcQ/exec";
-  (function () {
-    if (navigator.webdriver || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
-    var params = new URLSearchParams(location.search);
+  SparkTrack.page("home");
 
-    // D'où vient la personne : ?utm_source= du lien (bio, créateurs, QR codes), sinon le site d'avant.
-    var refHost = "";
-    try { refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
-    if (refHost === location.hostname) refHost = "";
-    var known = [["tiktok", "tiktok"], ["instagram", "instagram"], ["facebook", "facebook"], ["google", "google"],
-                 ["youtube", "youtube"], ["snapchat", "snapchat"], ["linkedin", "linkedin"], ["t.co", "x"], ["x.com", "x"]];
-    var source = (params.get("utm_source") || "").trim().toLowerCase();
-    if (!source && refHost) {
-      source = refHost;
-      for (var i = 0; i < known.length; i++) if (refHost.indexOf(known[i][0]) !== -1) { source = known[i][1]; break; }
-    }
-    source = source || "direct";
+  var isFrench = function () { return document.documentElement.lang === "fr"; };
 
-    var ua = navigator.userAgent;
-    var device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPhone / iPad"
-               : /Android/.test(ua) ? "Android" : "Ordinateur";
-    var visit = "v" + Math.random().toString(36).slice(2, 10);
+  // Ce que dit la flamme : une phrase de plus à chaque fois qu'on la touche.
+  var lines = {
+    fr: ["Touche-moi, pour voir.", "Le jour, je garde tes apps.", "Le soir, on raconte ta journée.", "Bon, on y va ?"],
+    en: ["Tap me and see.", "By day, I guard your apps.", "At night, we tell your day.", "So, shall we?"]
+  };
+  var line = 0, typing, says = document.getElementById("says");
+  function say() {
+    var text = lines[isFrench() ? "fr" : "en"][line % lines.fr.length];
+    clearInterval(typing);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { says.textContent = text; return; }
+    var count = 1;
+    says.textContent = text.slice(0, 1);
+    typing = setInterval(function () { says.textContent = text.slice(0, ++count); if (count >= text.length) clearInterval(typing); }, 28);
+  }
 
-    function send(data) {
-      var body = new URLSearchParams(data);
-      if (navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, body)) return;
-      fetch(TRACK_URL, { method: "POST", mode: "no-cors", keepalive: true, body: body }).catch(function () {});
-    }
-    send({ type: "visit", visit: visit, source: source, referrer: refHost, device: device, lang: document.documentElement.lang });
-
-    // Clic sur un badge des stores : noté sur la ligne de la visite.
-    document.querySelectorAll("[data-store]").forEach(function (a) {
-      a.addEventListener("click", function () {
-        send({ type: "click", visit: visit, store: a.getAttribute("data-store") });
-        if (window.va) window.va("event", { name: "store_click", store: a.getAttribute("data-store"), source: source });
-      });
+  // La règle : chaque mot souligné passe au choix suivant.
+  var words = {
+    what: { fr: ["mes réseaux", "Instagram et TikTok", "mes jeux"], en: ["my social apps", "Instagram and TikTok", "my games"] },
+    when: { fr: ["de 22 h à 7 h", "tout le temps", "en semaine de 9 h à 18 h"], en: ["from 10 pm to 7 am", "all the time", "on weekdays from 9 to 6"] },
+    how: { fr: ["sans aucun déblocage", "sauf si je respire 10 secondes avant", "sauf 30 minutes par jour"], en: ["with no way in", "unless I breathe for 10 seconds first", "except 30 minutes a day"] }
+  };
+  var picks = { what: 0, when: 0, how: 0 };
+  function writeRule() {
+    document.querySelectorAll("[data-word]").forEach(function (b) {
+      var key = b.getAttribute("data-word");
+      b.textContent = words[key][isFrench() ? "fr" : "en"][picks[key]];
     });
-  })();
-</script>
-<script>
-  // Tant que le lien Google Play n'est pas renseigné : badge « Bientôt sur Google Play ».
-  (function () {
-    var play = document.getElementById("play");
-    if (play.getAttribute("href") === "#") {
-      play.classList.add("soon");
-      play.setAttribute("aria-disabled", "true");
-      play.querySelectorAll("small").forEach(function (s) { s.textContent = ""; });
-    }
-  })();
+  }
+  document.querySelectorAll("[data-word]").forEach(function (b) {
+    b.addEventListener("click", function () { var key = b.getAttribute("data-word"); picks[key] = (picks[key] + 1) % 3; writeRule(); });
+  });
+  new MutationObserver(function () { say(); writeRule(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  say(); writeRule();
+
+  SparkFlame(document.getElementById("flame"), {
+    size: function () { return Math.max(170, Math.min(400, window.innerWidth * 0.7, window.innerHeight * 0.36)); },
+    onPoke: function () { line++; say(); }
+  });
+  SparkFlame(document.getElementById("flame-end"), {
+    pull: true,
+    size: function () { return Math.max(200, Math.min(340, window.innerWidth * 0.66)); }
+  });
 </script>
 </body>
 </html>

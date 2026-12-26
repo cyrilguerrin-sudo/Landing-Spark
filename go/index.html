@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Lien court suivi : sparkscreentime.app/go/tiktok-lea (voir assets/track.js).
+     Téléphone → son store ; ordinateur → l'accueil, avec le même canal. -->
+<title>Spark · Moins d'écran, plus de vie</title>
+<meta name="description" content="Bloque tes apps à ta façon, garde ce que tu vis. Sur iPhone et Android.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Spark · Moins d'écran, plus de vie">
+<meta property="og:description" content="Bloque tes apps à ta façon, garde ce que tu vis. Sur iPhone et Android.">
+<meta property="og:image" content="https://sparkscreentime.app/assets/og.jpg">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/track.js"></script>
+<script>
+  (function () {
+    if (!/^fr\b/i.test(navigator.language || "fr")) document.documentElement.lang = "en";
+    var link = decodeURIComponent(location.pathname.replace(/^\/go\/?/, "").replace(/\/.*$/, ""));
+    if (link === "index.html") link = "";
+    if (SparkTrack.device === "computer") { location.replace("/" + (link ? "?utm_source=" + encodeURIComponent(link) : "")); return; }
+    SparkTrack.page("go", link || null).then(function (page) { page.openStore(); });
+  })();
+</script>
+</head>
+<body class="center">
+  <img class="appicon" src="/assets/icon-180.png" alt="" width="96" height="96">
+  <p><a href="/">Spark</a></p>
+</body>
+</html>

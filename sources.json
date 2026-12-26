@@ -1,0 +1,20 @@
+{
+  "_aide": "La liste unique des canaux de Spark, lue par le site et par les deux apps. Ajouter un canal = ajouter une ligne puis republier le site. id : jamais changé une fois utilisé. aliases : autres façons de l'écrire dans un lien. ask : proposé dans l'app à la question « Comment tu as connu Spark ? » (8 au plus, other en dernier). appleProviderToken : le nombre pt= donné par App Store Connect (Analytics, Acquisition, Campagnes).",
+  "appleProviderToken": "",
+  "channels": [
+    { "id": "instagram", "icon": "📸", "fr": "Instagram", "en": "Instagram", "aliases": ["ig", "insta", "instagram.com"], "ask": true },
+    { "id": "tiktok", "icon": "🎵", "fr": "TikTok", "en": "TikTok", "aliases": ["tt", "tiktok.com"], "ask": true },
+    { "id": "youtube", "icon": "▶️", "fr": "YouTube", "en": "YouTube", "aliases": ["yt", "youtube.com", "youtu.be"], "ask": true },
+    { "id": "friend", "icon": "👋", "fr": "Un ami", "en": "A friend", "aliases": ["ami", "invite"], "ask": true },
+    { "id": "store", "icon": "🔎", "fr": "En cherchant une app", "en": "Looking for an app", "aliases": ["google-play", "appstore", "apps.apple.com", "play.google.com"], "ask": true },
+    { "id": "web", "icon": "🌐", "fr": "Sur Internet", "en": "On the web", "aliases": ["google", "google.com", "bing.com", "duckduckgo.com"], "ask": true },
+    { "id": "ai", "icon": "🤖", "fr": "Une IA", "en": "An AI", "aliases": ["chatgpt", "chatgpt.com", "claude", "claude.ai", "gemini", "gemini.google.com", "perplexity", "perplexity.ai"], "ask": true },
+    { "id": "facebook", "icon": "👥", "fr": "Facebook", "en": "Facebook", "aliases": ["fb", "facebook.com"], "ask": false },
+    { "id": "snapchat", "icon": "👻", "fr": "Snapchat", "en": "Snapchat", "aliases": ["snap", "snapchat.com"], "ask": false },
+    { "id": "linkedin", "icon": "💼", "fr": "LinkedIn", "en": "LinkedIn", "aliases": ["linkedin.com", "lnkd.in"], "ask": false },
+    { "id": "x", "icon": "✖️", "fr": "X", "en": "X", "aliases": ["twitter", "x.com", "t.co"], "ask": false },
+    { "id": "reddit", "icon": "💬", "fr": "Reddit", "en": "Reddit", "aliases": ["reddit.com"], "ask": false },
+    { "id": "print", "icon": "🔳", "fr": "Affiche ou QR code", "en": "Poster or QR code", "aliases": ["qr", "affiche", "flyer", "kakemono"], "ask": false },
+    { "id": "other", "icon": "✨", "fr": "Autre", "en": "Something else", "aliases": [], "ask": true }
+  ]
+}

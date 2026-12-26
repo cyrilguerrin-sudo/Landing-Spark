@@ -21,6 +21,21 @@
           "value": "application/json"
         }
       ]
+    },
+    {
+      "source": "/sources.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/go/:link",
+      "destination": "/go/index.html"
     }
   ]
 }
