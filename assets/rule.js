@@ -1,6 +1,7 @@
 // Créer sa règle en la décrivant, comme dans l'app (2026-12-27).
 // SparkRule.read(texte) : même lecture par mots-clés que Spark/Models/RuleRequest.swift, en plus court.
-// SparkRule.demo(racine) : trois exemples s'écrivent tout seuls, puis la place est à la personne.
+// SparkRule.demo(racine) : des exemples s'écrivent tout seuls ; dès qu'on touche au champ ou à un bloc, ils se taisent,
+// et reprennent après 4 secondes sans rien faire.
 // Ce qu'on tape reste dans la page : rien n'est envoyé.
 window.SparkRule = (function () {
   var L = function (fr, en) { return { fr: fr, en: en }; };
@@ -109,7 +110,7 @@ window.SparkRule = (function () {
 
   function demo(root) {
     var form = root.querySelector("form"), input = root.querySelector("input"), ghost = root.querySelector(".ghost"), ghostText = ghost.firstElementChild;
-    var result = root.querySelector(".result"), blocks = {}, rule = null, auto = true, started = false, run = 0;
+    var result = root.querySelector(".result"), blocks = {}, rule = null, auto = true, visible = false, run = 0, turn = 0, idle = 0, sent = "";
     root.querySelectorAll("[data-word]").forEach(function (b) { blocks[b.getAttribute("data-word")] = b; });
     var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var lang = function () { return document.documentElement.lang === "en" ? "en" : "fr"; };
@@ -133,44 +134,60 @@ window.SparkRule = (function () {
 
     async function play() {
       var id = ++run, list = examples[lang()];
-      for (var n = 0; n < list.length; n++) {
+      while (true) {
+        while (!visible) await wait(400, id);
+        var n = turn++ % list.length;
         for (var i = 1; i <= list[n].length; i++) { setGhost(list[n].slice(0, i)); await wait(list[n][i - 1] === "," ? 200 : 38, id); }
         await wait(420, id);
         await build(list[n], id);
-        await wait(n === list.length - 1 ? 2200 : 4200, id);
+        await wait(4200, id);
+        // Après le dernier exemple, le champ se vide et pose sa question.
+        if (n === list.length - 1) { setGhost(""); await wait(REST, id); }
       }
-      // Fini : le champ redevient vide, la dernière règle reste.
-      auto = false; setGhost("");
     }
 
-    input.addEventListener("focus", stopAuto);
+    // La personne a la main ; après 4 secondes sans rien faire, les exemples reprennent.
+    var REST = 4000;
+    function rest() { clearTimeout(idle); if (!calm) idle = setTimeout(resume, REST); }
+    function resume() {
+      var text = input.value.trim();
+      // Une phrase écrite mais pas envoyée : on en fait sa règle plutôt que de l'effacer.
+      if (text && text !== sent) { send(text); return; }
+      input.value = ""; sent = ""; input.blur();
+      result.removeAttribute("aria-live");
+      auto = true; play();
+    }
+    function send(text) {
+      clearTimeout(idle);
+      sent = text;
+      result.setAttribute("aria-live", "polite");
+      input.blur();
+      build(text, ++run).then(rest);
+    }
+
+    input.addEventListener("focus", function () { stopAuto(); rest(); });
+    input.addEventListener("input", rest);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = input.value.trim() || ghostText.textContent;
       stopAuto();
-      if (!text) { input.focus(); return; }
-      result.setAttribute("aria-live", "polite");
-      input.blur();
-      build(text, ++run);
+      if (text) send(text); else input.focus();
     });
     Object.keys(blocks).forEach(function (key) {
       var b = blocks[key];
       b.addEventListener("click", function () {
-        stopAuto();
+        stopAuto(); rest();
         var list = choices[key], now = list.findIndex(function (c) { return c.fr === rule[key].fr; });
         rule[key] = list[(now + 1) % list.length]; write();
         if (!calm && b.animate) b.animate([{ transform: "scale(0.94)" }, { transform: "scale(1.03)" }, { transform: "scale(1)" }], { duration: 260, easing: "ease-out" });
       });
     });
-    new MutationObserver(function () { write(); if (auto && started) { rule = null; play(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { write(); if (auto && !calm) { rule = null; turn = 0; play(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
     if (calm) { auto = false; build(examples[lang()][0], run); return; }
-    // On attend que la personne voie le champ.
-    new IntersectionObserver(function (entries, watch) {
-      if (!entries[0].isIntersecting || started) return;
-      started = true; watch.disconnect();
-      if (auto) play();
-    }, { threshold: 0.6 }).observe(form);
+    // Les exemples ne jouent que sous les yeux de la personne.
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.6 }).observe(form);
+    play();
   }
 
   return { read: read, demo: demo };
