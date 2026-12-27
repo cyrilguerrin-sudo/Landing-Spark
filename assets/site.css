@@ -49,7 +49,8 @@ a { color: inherit; }
   max-width: 1100px; width: 100%; margin: 0 auto; padding: 14px 16px;
 }
 .brand { display: flex; align-items: center; min-height: 44px; }
-.brand img { display: block; height: 24px; width: auto; }
+/* Logo officiel, lettres noires sur fond clair ; la marge compense sa lueur, les lettres restent alignées à 16. */
+.brand img { display: block; height: 32px; width: auto; margin-left: -4px; }
 .lang { display: inline-flex; }
 .lang button {
   min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
