@@ -22,12 +22,7 @@
   h2 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.04; }
   .lead { margin: 16px auto 0; max-width: 500px; color: var(--soft); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: balance; }
 
-  /* Accueil : la lueur monte du bas, comme sur Home. */
-  .hero { overflow-x: clip;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    min-height: calc(100svh - 72px); padding: clamp(12px, 5vh, 56px) 16px 0;
-    background: linear-gradient(to top, #FFFFFF 0, rgba(255, 255, 255, 0) 150px), radial-gradient(ellipse 110% 52% at 50% 92%, #FFD9B8 0%, #FFEFDC 45%, rgba(255, 255, 255, 0) 100%);
-  }
+  .hero { padding: clamp(28px, 7vh, 72px) 16px 0; text-align: center; }
   .stores { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
   .store {
     display: inline-flex; align-items: center; gap: 9px; height: 54px; padding: 0 18px 0 14px;
@@ -39,31 +34,67 @@
   .store small { font-size: 10.5px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
   @media (max-width: 360px) { .store { padding: 0 12px 0 10px; } .store span { font-size: 16px; } .store small { font-size: 9.5px; } }
 
-  /* Ce que dit la flamme : sa bulle de pensée. */
-  .says {
-    position: relative; margin-top: auto; padding: 14px 24px; border-radius: 30px;
-    background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(11, 11, 15, 0.06);
-    font: italic 400 22px/1.25 "Instrument Serif", Georgia, serif;
-  }
-  .hero .gap { height: 28px; flex: none; }
-  .says::before, .says::after { content: ""; position: absolute; left: 50%; border-radius: 50%; background: rgba(255, 255, 255, 0.95); }
-  .says::before { bottom: -14px; width: 11px; height: 11px; margin-left: -4px; }
-  .says::after { bottom: -23px; width: 6px; height: 6px; margin-left: 4px; }
   .stage { position: relative; width: 100%; flex: none; margin-top: 12px; }
   .stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
   section { padding: clamp(88px, 15vh, 160px) 16px 0; text-align: center; }
 
-  /* La règle qui se lit comme une phrase, avec ses mots à toucher (comme dans l'app). */
-  .rule { max-width: 860px; margin: 0 auto; }
-  .sentence { margin: 24px 0 0; font-weight: 800; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.36; letter-spacing: -0.035em; min-height: 4.1em; text-wrap: balance; }
-  /* Des span, pas des button : un mot long passe à la ligne comme du texte et garde sa virgule. */
-  .sentence [role="button"] {
-    cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-    text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.16em;
+  /* Sa règle : on la décrit, Spark en fait des blocs à toucher (assets/rule.js). */
+  .rule {
+    padding-top: clamp(64px, 10vh, 104px);
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, #FFE3C9 0%, rgba(255, 239, 220, 0.6) 45%, rgba(255, 255, 255, 0) 100%);
   }
-  .what { color: #7A1A06; } .when { color: #1C6FD1; } .how { color: #C24E05; }
-  .hint { margin: 14px 0 0; color: var(--faint); font-size: 16px; }
+  .rule h2 { font-size: clamp(32px, 4.6vw, 50px); }
+  .ask {
+    position: relative; display: flex; align-items: center; max-width: 580px; height: 68px; margin: 28px auto 0; padding: 0 10px 0 24px;
+    background: var(--paper); border: 1px solid var(--stroke); border-radius: 34px; box-shadow: 0 10px 34px rgba(238, 74, 22, 0.14);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .ask:focus-within, .ask.sending { border-color: rgba(238, 74, 22, 0.55); box-shadow: 0 12px 40px rgba(238, 74, 22, 0.24); }
+  .ask input {
+    flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none;
+    color: var(--ink); font: 500 19px/1.2 "Inter", sans-serif; letter-spacing: -0.015em; text-overflow: ellipsis;
+  }
+  .ask input::placeholder { color: var(--faint); opacity: 1; }
+  .typing .ask input::placeholder { color: transparent; }
+  /* Ce qui s'écrit tout seul, par-dessus le champ vide. */
+  .ghost {
+    position: absolute; left: 24px; right: 68px; top: 0; bottom: 0; line-height: 66px; overflow: hidden; white-space: pre;
+    text-align: left; font-size: 19px; letter-spacing: -0.015em; pointer-events: none; visibility: hidden;
+  }
+  .typing .ghost { visibility: visible; }
+  .ghost i { display: inline-block; width: 2px; height: 24px; margin-left: 2px; vertical-align: -5px; background: var(--ember); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .ask button {
+    flex: none; width: 48px; height: 48px; margin-left: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer;
+    display: grid; place-items: center; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
+  }
+  .ask.sending button { transform: scale(0.86); background: var(--ember); }
+
+  .result { position: relative; max-width: 760px; min-height: 176px; margin: 32px auto 0; }
+  .sentence { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: clamp(21px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -0.035em; }
+  .sentence > * { opacity: 0; }
+  .sentence button { min-height: 54px; padding: 9px 20px; border: 0; border-radius: 27px; cursor: pointer; font: inherit; letter-spacing: inherit; text-wrap: balance; }
+  .what { color: #7A1A06; background: #FFD9C7; } .when { color: #1559A8; background: #D9EAFD; } .how { color: #9A3B00; background: #FFE8BF; }
+  .sentence button:hover { filter: brightness(0.97); }
+  .thought { position: absolute; left: 0; right: 0; top: 10px; margin: 0; color: var(--soft); font-size: 26px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .thinking .thought { opacity: 1; animation: breathe 1s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.45; } }
+  .hint { margin: 20px 0 0; color: var(--faint); font-size: 16px; opacity: 0; }
+  /* Les blocs tombent du champ et se posent, l'un après l'autre. */
+  .built .sentence > * { opacity: 1; animation: land 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+  .built .sentence > :nth-child(2) { animation-delay: 0.16s; } .built .sentence > :nth-child(3) { animation-delay: 0.34s; } .built .sentence > :nth-child(4) { animation-delay: 0.52s; }
+  .built .hint { opacity: 1; animation: appear 0.4s 1.1s backwards; }
+  @keyframes land { from { opacity: 0; transform: translateY(-46px) scale(0.7); } }
+  @keyframes appear { from { opacity: 0; } }
+  .leaving .sentence > *, .leaving .hint { opacity: 0; transform: translateY(10px); transition: opacity 0.22s, transform 0.22s; }
+  .thinking .sentence, .result:not([class*=" "]) .sentence { visibility: hidden; }
+  @media (max-width: 480px) {
+    .ask { height: 60px; padding: 0 7px 0 20px; } .ask button { width: 46px; height: 46px; }
+    .ask input, .ghost { font-size: 17px; } .ghost { left: 20px; right: 62px; line-height: 58px; }
+    .result { min-height: 262px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .result *, .ask * { animation: none !important; transition: none !important; } }
 
   .journal { overflow: hidden; }
   .phones {
@@ -127,18 +158,26 @@
       <span><small data-lang="fr">Disponible sur</small><small data-lang="en">Get it on</small>Google Play</span>
     </a>
   </div>
-  <div class="gap"></div>
-  <div class="says" id="says" aria-live="polite"></div>
-  <div class="stage"><canvas id="flame" role="img" aria-label="La flamme de Spark"></canvas></div>
 </div>
 
-<section class="rule">
+<section class="rule" id="rule">
   <h2 data-lang="fr">Tes apps, <span class="serif">tes règles</span></h2>
   <h2 data-lang="en">Your apps, <span class="serif">your rules</span></h2>
-  <p class="hint" data-lang="fr">Touche les mots soulignés pour changer la règle.</p>
-  <p class="hint" data-lang="en">Tap the underlined words to change the rule.</p>
-  <p class="sentence"><span data-lang="fr">Spark bloque</span><span data-lang="en">Spark blocks</span>
-    <span role="button" tabindex="0" class="what" data-word="what"></span> <span role="button" tabindex="0" class="when" data-word="when"></span>, <span role="button" tabindex="0" class="how" data-word="how"></span>.</p>
+  <form class="ask" autocomplete="off">
+    <input type="text" maxlength="120" enterkeyhint="go">
+    <span class="ghost" aria-hidden="true"><span></span><i></i></span>
+    <button type="submit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5V3.5M4.5 9 10 3.5 15.5 9"/></svg></button>
+  </form>
+  <div class="result">
+    <p class="thought serif" aria-hidden="true"><span data-lang="fr">Je réfléchis…</span><span data-lang="en">Let me think…</span></p>
+    <div class="sentence">
+      <span><span data-lang="fr">Spark bloque</span><span data-lang="en">Spark blocks</span></span>
+      <button type="button" class="what" data-word="what"></button>
+      <button type="button" class="when" data-word="when"></button>
+      <button type="button" class="how" data-word="how"></button>
+    </div>
+    <p class="hint"><span data-lang="fr">Touche un bloc pour le changer.</span><span data-lang="en">Tap a block to change it.</span></p>
+  </div>
 </section>
 
 <section class="journal">
@@ -211,51 +250,23 @@
 <script src="assets/lang.js"></script>
 <script src="assets/flame.js"></script>
 <script src="assets/track.js"></script>
+<script src="assets/rule.js"></script>
 <script>
   SparkTrack.page("home");
 
   var isFrench = function () { return document.documentElement.lang === "fr"; };
 
-  // Ce que dit la flamme : une phrase de plus à chaque fois qu'on la touche.
-  var lines = {
-    fr: ["Touche-moi, pour voir.", "Le jour, je garde tes apps.", "Le soir, on raconte ta journée.", "Bon, on y va ?"],
-    en: ["Tap me and see.", "By day, I guard your apps.", "At night, we tell your day.", "So, shall we?"]
-  };
-  var line = 0, typing, says = document.getElementById("says");
-  function say() {
-    var text = lines[isFrench() ? "fr" : "en"][line % lines.fr.length];
-    clearInterval(typing);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { says.textContent = text; return; }
-    var count = 1;
-    says.textContent = text.slice(0, 1);
-    typing = setInterval(function () { says.textContent = text.slice(0, ++count); if (count >= text.length) clearInterval(typing); }, 28);
+  // Le champ de la règle, dans la langue affichée.
+  function nameField() {
+    var input = document.querySelector(".ask input"), button = document.querySelector(".ask button");
+    input.placeholder = isFrench() ? "Et toi, tu veux quoi ?" : "What about you?";
+    input.setAttribute("aria-label", isFrench() ? "Décris ta règle" : "Describe your rule");
+    button.setAttribute("aria-label", isFrench() ? "Créer la règle" : "Create the rule");
   }
+  new MutationObserver(nameField).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  nameField();
+  SparkRule.demo(document.getElementById("rule"));
 
-  // La règle : chaque mot souligné passe au choix suivant.
-  var words = {
-    what: { fr: ["mes réseaux", "Instagram et TikTok", "mes jeux"], en: ["my social apps", "Instagram and TikTok", "my games"] },
-    when: { fr: ["de 22 h à 7 h", "tout le temps", "en semaine de 9 h à 18 h"], en: ["from 10 pm to 7 am", "all the time", "on weekdays from 9 to 6"] },
-    how: { fr: ["sans aucun déblocage", "sauf si je respire 10 secondes avant", "sauf 30 minutes par jour"], en: ["with no way in", "unless I breathe for 10 seconds first", "except 30 minutes a day"] }
-  };
-  var picks = { what: 0, when: 0, how: 0 };
-  function writeRule() {
-    document.querySelectorAll("[data-word]").forEach(function (b) {
-      var key = b.getAttribute("data-word");
-      b.textContent = words[key][isFrench() ? "fr" : "en"][picks[key]];
-    });
-  }
-  document.querySelectorAll("[data-word]").forEach(function (b) {
-    var next = function () { var key = b.getAttribute("data-word"); picks[key] = (picks[key] + 1) % 3; writeRule(); };
-    b.addEventListener("click", next);
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
-  });
-  new MutationObserver(function () { say(); writeRule(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  say(); writeRule();
-
-  SparkFlame(document.getElementById("flame"), {
-    size: function () { return Math.max(170, Math.min(400, window.innerWidth * 0.7, window.innerHeight * 0.36)); },
-    onPoke: function () { line++; say(); }
-  });
   SparkFlame(document.getElementById("flame-end"), {
     pull: true,
     size: function () { return Math.max(200, Math.min(340, window.innerWidth * 0.66)); }
