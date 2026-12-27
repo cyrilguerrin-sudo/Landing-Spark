@@ -20,7 +20,7 @@
   h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
   h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1; }
   h2 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.04; }
-  .lead { margin: 16px auto 0; max-width: 500px; color: var(--soft); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: pretty; }
+  .lead { margin: 16px auto 0; max-width: 500px; color: var(--soft); font-size: clamp(17px, 2vw, 20px); line-height: 1.5; text-wrap: balance; }
 
   /* Accueil : la lueur monte du bas, comme sur Home. */
   .hero { overflow-x: clip;
@@ -52,27 +52,28 @@
   .stage { position: relative; width: 100%; flex: none; margin-top: 12px; }
   .stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-  section { padding: clamp(88px, 15vh, 160px) 16px 0; }
+  section { padding: clamp(88px, 15vh, 160px) 16px 0; text-align: center; }
 
   /* La règle qui se lit comme une phrase, avec ses mots à toucher (comme dans l'app). */
   .rule { max-width: 860px; margin: 0 auto; }
-  .sentence { margin: 24px 0 0; font-weight: 800; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.36; letter-spacing: -0.035em; min-height: 4.1em; }
-  .sentence button {
-    display: inline; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
-    font: inherit; letter-spacing: inherit;
+  .sentence { margin: 24px 0 0; font-weight: 800; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.36; letter-spacing: -0.035em; min-height: 4.1em; text-wrap: balance; }
+  /* Des span, pas des button : un mot long passe à la ligne comme du texte et garde sa virgule. */
+  .sentence [role="button"] {
+    cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
     text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.16em;
   }
   .what { color: #7A1A06; } .when { color: #1C6FD1; } .how { color: #C24E05; }
   .hint { margin: 14px 0 0; color: var(--faint); font-size: 16px; }
 
-  .journal { text-align: center; overflow: hidden; }
+  .journal { overflow: hidden; }
   .phones {
     display: flex; justify-content: center; gap: clamp(20px, 3.4vw, 44px);
     max-width: 1100px; margin: 48px auto 0; padding: 4px 0 24px;
   }
   .phone { flex: 0 1 280px; margin: 0; }
   .phone img { display: block; width: 100%; height: auto; border-radius: 13.5% / 6.3%; border: 7px solid var(--ink); background: var(--paper); }
-  .phone figcaption { margin-top: 16px; font-size: 16px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
+  .phone figcaption { margin-top: 20px; font-size: 16px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+  .phone h3 { margin: 0 0 6px; font-weight: 800; font-size: 20px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
   @media (max-width: 760px) {
     .phones { justify-content: flex-start; margin-inline: -16px; padding-inline: calc(50vw - 125px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .phones::-webkit-scrollbar { display: none; }
@@ -80,11 +81,11 @@
   }
 
   .private { max-width: 860px; margin: 0 auto; }
-  .private p { margin: 18px 0 0; max-width: 560px; color: var(--soft); font-size: 18px; line-height: 1.55; }
+  .private p { margin: 18px auto 0; max-width: 560px; color: var(--soft); font-size: 18px; line-height: 1.55; text-wrap: pretty; }
   .private a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 
   .end {
-    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; overflow: hidden;
     background: radial-gradient(ellipse 110% 62% at 50% 100%, #FFD9B8 0%, #FFEFDC 45%, rgba(255, 255, 255, 0) 100%);
   }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: 28px; font-size: 15px; color: var(--soft); }
@@ -137,27 +138,38 @@
   <p class="hint" data-lang="fr">Touche les mots soulignés pour changer la règle.</p>
   <p class="hint" data-lang="en">Tap the underlined words to change the rule.</p>
   <p class="sentence"><span data-lang="fr">Spark bloque</span><span data-lang="en">Spark blocks</span>
-    <button type="button" class="what" data-word="what"></button> <button type="button" class="when" data-word="when"></button>, <button type="button" class="how" data-word="how"></button>.</p>
+    <span role="button" tabindex="0" class="what" data-word="what"></span> <span role="button" tabindex="0" class="when" data-word="when"></span>, <span role="button" tabindex="0" class="how" data-word="how"></span>.</p>
 </section>
 
 <section class="journal">
-  <h2 data-lang="fr">Ton journal est <span class="serif">dans ta flamme</span></h2>
-  <h2 data-lang="en">Your journal lives <span class="serif">in your flame</span></h2>
+  <h2 data-lang="fr">Vis tes rêves au lieu de les <span class="serif">scroller</span></h2>
+  <h2 data-lang="en">Live your dreams instead of <span class="serif">scrolling</span> them</h2>
+  <p class="lead" data-lang="fr">Spark protège ton temps. Toi, tu le vis, et ton journal en garde la trace.</p>
+  <p class="lead" data-lang="en">Spark protects your time. You live it, and your journal keeps the memory.</p>
   <div class="phones">
     <figure class="phone">
       <img data-lang="fr" src="assets/screens/home-fr.jpg" width="720" height="1558" alt="L'accueil de Spark : la flamme propose de raconter sa journée" loading="lazy">
       <img data-lang="en" src="assets/screens/home-en.jpg" width="720" height="1558" alt="Spark's home: the flame offers to tell your day" loading="lazy">
-      <figcaption><span data-lang="fr">Le jour, ta flamme garde tes apps. Touche-la pour entrer.</span><span data-lang="en">By day, your flame guards your apps. Tap to step inside.</span></figcaption>
+      <figcaption>
+        <h3 data-lang="fr">Ta flamme protège ton temps</h3><h3 data-lang="en">Your flame protects your time</h3>
+        <span data-lang="fr">Elle bloque tes apps selon tes règles. Et le soir, elle te demande ce que tu as vécu.</span><span data-lang="en">It blocks your apps by your rules. And in the evening, it asks what you lived today.</span>
+      </figcaption>
     </figure>
     <figure class="phone">
       <img data-lang="fr" src="assets/screens/shelf-fr.jpg" width="720" height="1558" alt="L'étagère de journaux dans la flamme" loading="lazy">
       <img data-lang="en" src="assets/screens/shelf-en.jpg" width="720" height="1558" alt="The shelf of journals inside the flame" loading="lazy">
-      <figcaption><span data-lang="fr">Ton journal, rien qu'à toi. Et d'autres, à remplir avec tes amis.</span><span data-lang="en">Your journal, just for you. And others to fill with your friends.</span></figcaption>
+      <figcaption>
+        <h3 data-lang="fr">Tu ouvres ton journal</h3><h3 data-lang="en">You open your journal</h3>
+        <span data-lang="fr">Touche la flamme, tes journaux sont là. Un rien qu'à toi, et d'autres à remplir avec tes amis : un voyage, un concert, un projet.</span><span data-lang="en">Tap the flame and your journals are there. One just for you, and others to fill with friends: a trip, a concert, a project.</span>
+      </figcaption>
     </figure>
     <figure class="phone">
       <img data-lang="fr" src="assets/screens/album-fr.jpg" width="720" height="1558" alt="Une page du journal avec une photo collée" loading="lazy">
       <img data-lang="en" src="assets/screens/album-en.jpg" width="720" height="1558" alt="A journal page with a taped photo" loading="lazy">
-      <figcaption><span data-lang="fr">Une photo, un mot. Page après page, tu vois tout ce que tu as vécu.</span><span data-lang="en">A photo, a word. Page after page, you see everything you lived.</span></figcaption>
+      <figcaption>
+        <h3 data-lang="fr">Tu gardes ce que tu as vécu</h3><h3 data-lang="en">You keep what you lived</h3>
+        <span data-lang="fr">Colle une photo, écris un mot. Page après page, tu vois tout ce que tu as fait au lieu de scroller.</span><span data-lang="en">Add a photo, write a few words. Page after page, you see everything you did instead of scrolling.</span>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -233,7 +245,9 @@
     });
   }
   document.querySelectorAll("[data-word]").forEach(function (b) {
-    b.addEventListener("click", function () { var key = b.getAttribute("data-word"); picks[key] = (picks[key] + 1) % 3; writeRule(); });
+    var next = function () { var key = b.getAttribute("data-word"); picks[key] = (picks[key] + 1) % 3; writeRule(); };
+    b.addEventListener("click", next);
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
   });
   new MutationObserver(function () { say(); writeRule(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   say(); writeRule();
