@@ -37,21 +37,44 @@
   .stage { position: relative; width: 100%; flex: none; margin-top: 12px; }
   .stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-  /* La flamme en direct, devant deux écrans de l'app (2026-12-29). */
+  /* L'accueil : deux écrans, et la flamme en direct qui explique Spark dans sa bulle (2026-12-29). */
   .show {
-    --phone: clamp(168px, 25vw, 272px);
-    position: relative; height: calc(var(--phone) * 2.174 + 120px); margin-top: clamp(28px, 5vh, 52px); overflow: hidden;
-    background: radial-gradient(ellipse 56% 44% at 50% 56%, #FFDDBE 0%, rgba(255, 239, 220, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
+    --phone: clamp(196px, 22vw, 290px); --half: clamp(150px, 16vw, 205px);
+    position: relative; margin-top: clamp(24px, 4vh, 40px); overflow: hidden;
+    background: radial-gradient(ellipse 60% 52% at 50% 62%, #FFDDBE 0%, rgba(255, 239, 220, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
   }
-  .show img {
-    position: absolute; top: 24px; left: 50%; width: var(--phone); height: auto;
+  .screens {
+    position: relative; height: clamp(430px, calc(100svh - 290px), calc(var(--phone) * 2));
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .screens img {
+    position: absolute; top: 20px; left: 50%; width: var(--phone); height: auto;
     border-radius: 13.5% / 6.3%; border: 6px solid var(--ink); background: var(--paper);
   }
-  .show .left { transform: translateX(-132%) rotate(-5deg); }
-  .show .right { transform: translateX(32%) rotate(5deg); }
-  .show .stage { position: absolute; left: 0; bottom: 8px; margin: 0; pointer-events: none; }
-  .show .stage canvas { pointer-events: auto; }
-  @media (max-width: 760px) { .show { --phone: clamp(130px, 42vw, 190px); } .show .left { transform: translateX(-104%) rotate(-5deg); } .show .right { transform: translateX(4%) rotate(5deg); } }
+  .screens .left { transform: translateX(calc(-100% - var(--half))) rotate(-4deg); }
+  .screens .right { transform: translateX(var(--half)) rotate(4deg); }
+  .talk { position: absolute; left: 50%; bottom: 0; width: calc(var(--half) * 2 - 20px); transform: translateX(-50%); }
+  .talk .stage { margin: 0; }
+  .say {
+    position: relative; margin: 0 0 34px; padding: 16px 20px 18px; border-radius: 28px;
+    background: rgba(255, 255, 255, 0.94); border: 1px solid var(--stroke); box-shadow: 0 10px 34px rgba(238, 74, 22, 0.16);
+    font-size: clamp(23px, 2.1vw, 28px); line-height: 1.16; letter-spacing: -0.01em; text-align: center; text-wrap: balance;
+  }
+  .say::before, .say::after { content: ""; position: absolute; border-radius: 50%; background: #fff; border: 1px solid var(--stroke); }
+  .say::before { width: 14px; height: 14px; left: calc(50% - 7px); bottom: -19px; }
+  .say::after { width: 8px; height: 8px; left: calc(50% + 4px); bottom: -31px; }
+  .say .rest { visibility: hidden; }
+  @media (max-width: 760px) {
+    /* Téléphone : les écrans côte à côte, la flamme et sa bulle posées dessous. */
+    .show { --phone: clamp(136px, 43vw, 230px); --half: 5px; padding-bottom: 28px; }
+    .screens { height: clamp(210px, calc(100svh - 500px), calc(var(--phone) * 1.75)); }
+    .screens .left { transform: translateX(calc(-100% - var(--half))) rotate(-2deg); }
+    .screens .right { transform: translateX(var(--half)) rotate(2deg); }
+    .talk { position: relative; left: auto; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 22px; width: auto; max-width: 440px; margin: -34px auto 0; padding: 0 16px; transform: none; }
+    .talk .stage { width: 112px; }
+    .say { flex: 1; margin: 0; padding: 14px 16px 16px; font-size: 22px; text-align: left; }
+    .say::before { left: -18px; bottom: 34%; } .say::after { left: -29px; bottom: 26%; }
+  }
 
   section { padding: clamp(88px, 15vh, 160px) 16px 0; text-align: center; }
 
@@ -157,8 +180,6 @@
 <div class="hero">
   <h1 data-lang="fr">Moins d'écran, plus de <span class="serif">vie.</span></h1>
   <h1 data-lang="en">Less screen, more <span class="serif">life.</span></h1>
-  <p class="lead" data-lang="fr">Spark bloque tes apps à ta façon, et garde ce que tu vis pendant ce temps.</p>
-  <p class="lead" data-lang="en">Spark blocks your apps your way, and keeps what you live in the meantime.</p>
   <div class="stores">
     <a class="store" data-store="app_store" href="https://apps.apple.com/app/id6762640608">
       <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -177,11 +198,16 @@
 </div>
 
 <div class="show">
-  <img class="left" data-lang="fr" src="assets/screens/rule-fr.jpg" width="720" height="1565" alt="Une règle écrite avec ses mots : plus de réseaux le soir après 22 h">
-  <img class="left" data-lang="en" src="assets/screens/rule-en.jpg" width="720" height="1565" alt="A rule in your own words: no more TikTok after 10 pm">
-  <img class="right" data-lang="fr" src="assets/screens/streak-fr.jpg" width="720" height="1565" alt="Six jours de suite dans son journal, et les stickers à débloquer">
-  <img class="right" data-lang="en" src="assets/screens/streak-en.jpg" width="720" height="1565" alt="Six days in a row in the journal, and stickers to unlock">
-  <div class="stage"><canvas id="flame-show" role="img" aria-label="La flamme de Spark"></canvas></div>
+  <div class="screens">
+    <img class="left" data-lang="fr" src="assets/screens/rule-fr.jpg" width="720" height="1565" alt="Une règle écrite avec ses mots : plus de réseaux le soir après 22 h">
+    <img class="left" data-lang="en" src="assets/screens/rule-en.jpg" width="720" height="1565" alt="A rule in your own words: no more TikTok after 10 pm">
+    <img class="right" data-lang="fr" src="assets/screens/album-fr.jpg" width="720" height="1558" alt="Une page du journal avec une photo collée">
+    <img class="right" data-lang="en" src="assets/screens/album-en.jpg" width="720" height="1558" alt="A journal page with a taped photo">
+  </div>
+  <div class="talk">
+    <p class="say serif"><span data-lang="fr">Je bloque tes apps à ta façon, et je garde ce que tu vis pendant ce temps.</span><span data-lang="en">I block your apps your way, and I keep what you live in the meantime.</span></p>
+    <div class="stage"><canvas id="flame-show" role="img" aria-label="La flamme de Spark"></canvas></div>
+  </div>
 </div>
 
 <section class="rule" id="rule">
@@ -291,8 +317,27 @@
   nameField();
   SparkRule.demo(document.getElementById("rule"));
 
+  // La flamme parle : sa phrase s'écrit lettre par lettre (place réservée), sa bouche bouge.
+  var talking = false;
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var lines = [].map.call(document.querySelectorAll(".say > span"), function (span) {
+      var text = span.textContent, rest = document.createElement("span"), shown = document.createTextNode("");
+      rest.className = "rest"; rest.textContent = text;
+      span.textContent = ""; span.append(shown, rest);
+      return { text: text, shown: shown, rest: rest };
+    });
+    var count = 0, longest = Math.max.apply(null, lines.map(function (l) { return l.text.length; }));
+    talking = true;
+    setTimeout(function write() {
+      count += 1;
+      lines.forEach(function (l) { l.shown.data = l.text.slice(0, count); l.rest.textContent = l.text.slice(count); });
+      if (count < longest) setTimeout(write, 32); else talking = false;
+    }, 500);
+  })();
   SparkFlame(document.getElementById("flame-show"), {
-    size: function () { return Math.max(140, Math.min(270, window.innerWidth * 0.36)); }
+    talking: function () { return talking; },
+    size: function () { return window.innerWidth <= 760 ? 108 : Math.max(170, Math.min(230, window.innerWidth * 0.18, window.innerHeight * 0.27)); }
   });
   SparkFlame(document.getElementById("flame-end"), {
     pull: true,

@@ -1,6 +1,6 @@
 // La flamme de Spark, la même que dans l'app (GuardianDrawing.kt / SparkGuardian.swift) :
 // gelée en trois couches qui ondulent, bords laiteux, joues roses ; elle flotte, respire et cligne.
-// SparkFlame(canvas, { size, pull }) ; un tap la fait sourire (onPoke). Avec « pull », elle vit en bas
+// SparkFlame(canvas, { size, pull, talking }) ; un tap la fait sourire (onPoke) ; talking() vrai = sa bouche bouge. Avec « pull », elle vit en bas
 // de la page : tirer vers le haut la fait sortir en s'étirant, elle redescend en ressort au lâcher.
 window.SparkFlame = function (canvas, options) {
   var ctx = canvas.getContext("2d");
@@ -115,6 +115,7 @@ window.SparkFlame = function (canvas, options) {
       ctx.save(); ctx.fillStyle = INK; ctx.fill(p); ctx.clip(p);
       oval(TONGUE, x, top + mh * 0.86, h * 0.055, h * 0.03); ctx.restore();
     } else if (mood === "amazed") oval(INK, x, mouthY + h * 0.01, h * 0.045, h * 0.055);
+    else if (options.talking && options.talking() && !reduceMotion) oval(INK, x, mouthY + h * 0.005, h * 0.05, h * (0.018 + 0.03 * Math.abs(Math.sin(t * 11))));
     else arc(x, mouthY, h * 0.055, h * 0.02, false, h * 0.016);
   }
   function glow(x, y, r, stops, squash) {
