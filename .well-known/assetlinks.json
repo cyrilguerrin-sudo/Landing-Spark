@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cyrilguerrin.spark",
+      "sha256_cert_fingerprints": [
+        "A6:76:6E:5C:01:D7:8E:5B:EC:6F:28:EC:1C:AB:DD:3F:EA:2C:ED:DD:F0:6F:5B:96:1B:54:79:49:1E:30:E6:E5",
+        "78:6E:BA:61:C2:93:9D:6B:AB:80:1C:06:98:1B:08:99:0B:8A:62:E7:5F:9A:C1:CD:61:B9:6A:EE:A2:F5:C7:47"
+      ]
+    }
+  }
+]

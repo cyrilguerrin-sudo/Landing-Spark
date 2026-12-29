@@ -37,6 +37,22 @@
   .stage { position: relative; width: 100%; flex: none; margin-top: 12px; }
   .stage canvas { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
+  /* La flamme en direct, devant deux écrans de l'app (2026-12-29). */
+  .show {
+    --phone: clamp(168px, 25vw, 272px);
+    position: relative; height: calc(var(--phone) * 2.174 + 120px); margin-top: clamp(28px, 5vh, 52px); overflow: hidden;
+    background: radial-gradient(ellipse 56% 44% at 50% 56%, #FFDDBE 0%, rgba(255, 239, 220, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
+  }
+  .show img {
+    position: absolute; top: 24px; left: 50%; width: var(--phone); height: auto;
+    border-radius: 13.5% / 6.3%; border: 6px solid var(--ink); background: var(--paper);
+  }
+  .show .left { transform: translateX(-132%) rotate(-5deg); }
+  .show .right { transform: translateX(32%) rotate(5deg); }
+  .show .stage { position: absolute; left: 0; bottom: 8px; margin: 0; pointer-events: none; }
+  .show .stage canvas { pointer-events: auto; }
+  @media (max-width: 760px) { .show { --phone: clamp(130px, 42vw, 190px); } .show .left { transform: translateX(-104%) rotate(-5deg); } .show .right { transform: translateX(4%) rotate(5deg); } }
+
   section { padding: clamp(88px, 15vh, 160px) 16px 0; text-align: center; }
 
   /* Sa règle : on la décrit, Spark en fait des blocs à toucher (assets/rule.js). */
@@ -160,6 +176,14 @@
   </div>
 </div>
 
+<div class="show">
+  <img class="left" data-lang="fr" src="assets/screens/rule-fr.jpg" width="720" height="1565" alt="Une règle écrite avec ses mots : plus de réseaux le soir après 22 h">
+  <img class="left" data-lang="en" src="assets/screens/rule-en.jpg" width="720" height="1565" alt="A rule in your own words: no more TikTok after 10 pm">
+  <img class="right" data-lang="fr" src="assets/screens/streak-fr.jpg" width="720" height="1565" alt="Six jours de suite dans son journal, et les stickers à débloquer">
+  <img class="right" data-lang="en" src="assets/screens/streak-en.jpg" width="720" height="1565" alt="Six days in a row in the journal, and stickers to unlock">
+  <div class="stage"><canvas id="flame-show" role="img" aria-label="La flamme de Spark"></canvas></div>
+</div>
+
 <section class="rule" id="rule">
   <h2 data-lang="fr">Tes apps, <span class="serif">tes règles</span></h2>
   <h2 data-lang="en">Your apps, <span class="serif">your rules</span></h2>
@@ -267,6 +291,9 @@
   nameField();
   SparkRule.demo(document.getElementById("rule"));
 
+  SparkFlame(document.getElementById("flame-show"), {
+    size: function () { return Math.max(140, Math.min(270, window.innerWidth * 0.36)); }
+  });
   SparkFlame(document.getElementById("flame-end"), {
     pull: true,
     size: function () { return Math.max(200, Math.min(340, window.innerWidth * 0.66)); }
